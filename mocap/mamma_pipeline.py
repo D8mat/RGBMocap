@@ -48,6 +48,12 @@ def request(path):
     options['vggt_opt'] = enabled(options)
     height=float(options.get('height_m',1.7))
     if not math.isfinite(height) or not .5<=height<=2.5:raise ValueError('Invalid reference height.')
+    from .mamma_selection import validate_selection, selected_people
+    selection=validate_selection(options.get('person_selection'),value['inputs'],value['start'],value['end'],check_sources=True)
+    if selection is not None:
+        if options.get('people')!=len(selected_people(selection)):
+            raise ValueError('MAMMA People count must match the saved selection.')
+        options['person_selection']=selection
     value['root'] = Path(value['root']).resolve()
     return value
 
@@ -119,6 +125,8 @@ def prepare(path, job):
     identity['code']={name:(code_hash if name in {'mamma_pipeline.py','worker_progress.py'} else sha256)(ROOT/'mocap'/name) for name in ('mamma_pipeline.py','mamma_fit_cache.py','mamma_sam_frames.py','mamma_camera.py','mamma_gravity.py','mamma_gravity_worker.py','mamma_inputs.py','image_io.py','memory_mode.py','gpu_offload.py','worker_progress.py','runtime_registry.py','pear/alignment_support.py')}
     if camera_options.get('vggt_opt'):
         identity['code']['vggt_camera_opt.py']=sha256(ROOT/'mocap/vggt_camera_opt.py')
+    if options.get('person_selection') is not None:
+        identity['code']['mamma_selection.py']=sha256(ROOT/'mocap/mamma_selection.py')
     if interpolation:
         identity['interpolation'] = interpolation
         identity['code']['mamma_pipeline.py'] = sha256(ROOT/'mocap/mamma_pipeline.py')
@@ -193,11 +201,15 @@ def masks(engine, work, job):
     from core.frame_source import VideoSource
     import sam2.sam2_video_predictor as sam_video
     from .mamma_sam_frames import direct_video_frames
+    from .mamma_selection import validate_selection, selected_person_prompts
+    selection=validate_selection(job['options'].get('person_selection'),job['inputs'],job['start'],job['end'],check_sources=True)
     names=[v['id'] for v in job['inputs']]
     config=yaml.safe_load((engine/'segmentation/configs/sam2.yaml').read_text(encoding='utf-8'))
     # Frozen settings from the completed occlusion trials: a single anatomical
     # identity anchor, bidirectional propagation and bounded CPU video storage.
     config.setdefault('matching',{}).update(max_anchors_per_id=1,init_anchor_enable=False)
+    if selection is not None:
+        config.setdefault('scene',{})['bootstrap_multiview_bank']=False
     config.setdefault('sam',{}).update(propagate_reverse=True,offload_video_to_cpu=True,
         offload_state_to_cpu=True,offload_state_min_frames=1500,fp16_frames=False)
     config.setdefault('exports',{}).update(export_masked_outputs_mp4=False,export_prompt_overlays_mp4=False,
@@ -213,7 +225,7 @@ def masks(engine, work, job):
     if people:args+=['--expected_subjects',people]
     open_clip.create_model_and_transforms=local_clip
     try:
-        with direct_video_frames(SegmentMultipleFrames,VideoSource,sam_video,emit):
+        with direct_video_frames(SegmentMultipleFrames,VideoSource,sam_video,emit), selected_person_prompts(SegmentMultipleFrames,selection,job['start'],emit):
             run_script(engine,'segmentation','run_ma_masks.py',args)
     finally:
         open_clip.create_model_and_transforms=original_clip

@@ -68,18 +68,19 @@ def import_character(filename, out):
                 for part,name in zip(('Proximal','Intermediate','Distal'),thumb):
                     if name:semantic[side+'Thumb'+part]=name
     else:
-        addon_utils.enable('mmd_tools',default_set=False,persistent=False)
+        addon_utils.enable('mmd_tools',default_set=True,persistent=False)
         bpy.ops.mmd_tools.import_model(filepath=str(filename),types={'MESH','ARMATURE'},scale=.08,log_level='ERROR')
     arms=[o for o in bpy.context.scene.objects if o.type=='ARMATURE']
     if len(arms)!=1:raise ValueError('Import one humanoid armature per character file.')
     arm=arms[0]
+    parents={bone.name:bone.parent.name if bone.parent else None for bone in arm.data.bones}
     automatic_profile=None
-    try:mapping=body_mapping(kind,arm.data.bones.keys(),semantic)
+    try:mapping=body_mapping(kind,parents,semantic,parents=parents)
     except ValueError:
         if kind!='mixamo':raise
         from .blender_humanoid import recognize
         semantic,automatic_profile=recognize(arm)
-        mapping=body_mapping(kind,arm.data.bones.keys(),semantic)
+        mapping=body_mapping(kind,parents,semantic,parents=parents)
         report('Recognized humanoid FBX; preserving original bone names and hierarchy')
     trajectory_root=body_trajectory_root({b.name:b.parent.name if b.parent else None for b in arm.data.bones},mapping)
     for o in bpy.context.scene.objects:
@@ -245,7 +246,8 @@ def main(args):
         if fmt=='vmd':
             if kind!='pmx':raise ValueError('VMD export requires a PMX character')
             from .vmd_export import export_vmd
-            export_vmd(folder,target,transform,rest[3])
+            export_vmd(folder, target, transform, rest[3], options.get('vmd_placement', 'original'),
+                       options.get('vmd_root_bone', 'root'))
             return
         bpy.ops.wm.open_mainfile(filepath=io_path(folder/'animation.blend'),load_ui=False)
         arm=next(o for o in bpy.context.scene.objects if o.type=='ARMATURE')

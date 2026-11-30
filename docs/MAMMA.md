@@ -159,7 +159,15 @@ every clip fits memory; the full 60-second limit has not been validated.
    **Video** track to trim all views together without modifying the originals.
 3. Keep **VGGT-Omega + GeoCalib (Automatic)** or use **Import Camera Data...**. **People: 0**
    automatically detects the count; specify 1–8 if someone is missed or background people interfere.
-   MAMMA finds people during reconstruction, so **Find person** is hidden.
+   Use **Select People...** to mark up to eight people explicitly. Set the count,
+   then select each numbered person and draw their box in every camera on a frame
+   where they are visible. Use the same person number for the same human in each
+   view. Boxes initialize SAM tracking. **Clear Person Selection** restores
+   automatic detection.
+   Selection frames must remain inside the common trim. Changed source files
+   require a new selection. The selection is saved with project settings and
+   changes inference identity; previous motion stays visible until reconstruction.
+   **Find person** remains hidden for MAMMA.
    Enter only the number in **Reference Height (m)**, for example `1.70` for
    170 cm. It sets approximate metric scale from the initial head-to-sole distance.
    This still assumes a suitable reference pose and height; crouching, occlusion

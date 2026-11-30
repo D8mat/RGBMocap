@@ -1,5 +1,6 @@
 """Synchronized multi-view inputs and MAMMA settings."""
 from pathlib import Path
+from .mamma_selection import selected_people
 from threading import Condition
 import math
 import cv2
@@ -97,6 +98,7 @@ class InputInspector(QThread):
 class MammaWorkspace:
     def init_mamma(self):
         self.mamma_inputs=[];self.mamma_active_camera=0;self.mamma_calibration=None
+        self.mamma_person_selection=None
         self.mamma_inspector=None;self.mamma_tokens={};self.mamma_pending=False
         self._mamma_restore=None;self._mamma_switching=False;self._mamma_resume=False
         self._mamma_primary_opening=False
@@ -145,6 +147,12 @@ class MammaWorkspace:
         self.mamma_people.setToolTip('0 = automatically detect the number of people. Set 1-8 to specify how many people to track if someone is missed or a background person is included. Count each person once across all cameras. Find person is not needed.')
         people_label.setToolTip(self.mamma_people.toolTip());box.addWidget(people_label)
         self.mamma_people.valueChanged.connect(self.mamma_settings_changed);box.addWidget(self.mamma_people)
+        self.mamma_select_person=QPushButton('Select People...')
+        self.mamma_select_person.setToolTip('Select up to eight people. Match each person number across all cameras.')
+        self.mamma_select_person.clicked.connect(self.choose_mamma_person);box.addWidget(self.mamma_select_person)
+        self.mamma_clear_person=QPushButton('Clear Person Selection')
+        self.mamma_clear_person.clicked.connect(self.clear_mamma_person);box.addWidget(self.mamma_clear_person)
+        self.mamma_person_note=QLabel();self.mamma_person_note.setWordWrap(True);box.addWidget(self.mamma_person_note)
         self.mamma_height=QDoubleSpinBox();self.mamma_height.setRange(.5,2.5);self.mamma_height.setDecimals(2);self.mamma_height.setValue(1.7);self.mamma_height.setSingleStep(.01)
         self.mamma_height.setAccessibleName('Reference height in metres')
         height_label=QLabel('Reference Height (m)');height_label.setBuddy(self.mamma_height)
@@ -167,6 +175,7 @@ class MammaWorkspace:
 
     def clear_mamma_inputs(self):
         self.mamma_inputs=[];self.mamma_active_camera=0;self.mamma_pending=False;self._mamma_restore=None
+        self.mamma_person_selection=None
         self._mamma_switching=False;self._mamma_resume=False
         self._mamma_primary_opening=False
         self._mamma_thumbnail_paths=()
@@ -224,6 +233,7 @@ class MammaWorkspace:
                                           if not Path(entry['path']).is_file())
         if not restore:
             self.rife_interpolation.setChecked(False)
+            self.mamma_person_selection=None
             if self.workspace_root is not None:self.remember_workspace_model()
             self.workspace_root=None;self._workspace_video_reference=False;self._workspace_camera=None
             self.clear_preview();self.reset_people();self.project=None
@@ -335,6 +345,16 @@ class MammaWorkspace:
         options={**options,'vggt_opt':vggt_opt_enabled(options)}
         import copy
         self._mamma_committed_options=copy.deepcopy(options)
+        # Keep a saved draft selection separate from the options that produced
+        # the displayed motion. Save Project As stores drafts on the workspace.
+        stored=saved.get('models',{}).get('mamma',{}).get('settings',{}).get('mamma_options')
+        if isinstance(stored,dict):
+            options=copy.deepcopy(options)
+            options.pop('person_selection',None)
+            if stored.get('person_selection') is not None:
+                options['person_selection']=copy.deepcopy(stored['person_selection'])
+                options['people']=len(selected_people(options['person_selection']))
+            else:options['people']=stored.get('people',options.get('people',0))
         thumbnail_paths=tuple(saved_camera_preview(root,project,state,entry)[0] for entry in entries)
         if not any(thumbnail_paths):
             from .video import select_preview
@@ -383,13 +403,41 @@ class MammaWorkspace:
             self.status.setText('Checking camera calibration...')
 
     def mamma_options(self):
-        return dict(camera_mode=self.mamma_camera_mode.currentData(),calibration=self.mamma_calibration,
-                    people=self.mamma_people.value(),height_m=self.mamma_height.value(),vggt_opt=self.mamma_vggt_opt.isChecked())
+        import copy
+        options=dict(camera_mode=self.mamma_camera_mode.currentData(),calibration=self.mamma_calibration,
+                    people=len(selected_people(self.mamma_person_selection)) if self.mamma_person_selection else self.mamma_people.value(),height_m=self.mamma_height.value(),vggt_opt=self.mamma_vggt_opt.isChecked())
+        if self.mamma_person_selection is not None:
+            options['person_selection']=copy.deepcopy(self.mamma_person_selection)
+        return options
+
+    def choose_mamma_person(self):
+        if self.busy or self.mamma_pending or self.contact_saving:return
+        try:
+            if len(self.mamma_inputs)<2:raise ValueError('Open at least two synchronized camera videos first.')
+            from .mamma_selection_ui import PersonSelectionDialog
+            self.stop_playback()
+            start,end=self.processing_range()
+            dialog=PersonSelectionDialog(self,self.mamma_inputs,start,end,self.mamma_person_selection)
+            try:
+                if dialog.exec():
+                    self.mamma_person_selection=dialog.result_selection
+                    self.mamma_people.setValue(len(selected_people(self.mamma_person_selection)))
+                    self.mamma_settings_changed()
+                    self.status.setText('People selected across all cameras. Reconstruct 3D to apply.')
+            finally:dialog.deleteLater()
+        except (OSError,ValueError) as error:self.status.setText('Cannot select MAMMA person: '+str(error))
+
+    def clear_mamma_person(self):
+        if self.busy or self.contact_saving:return
+        self.mamma_person_selection=None
+        self.mamma_settings_changed()
 
     def restore_mamma_options(self,options):
         if not isinstance(options,dict) or options.get('camera_mode','vggt') not in {'vggt','manual'}:
             raise ValueError('Invalid saved MAMMA camera settings.')
         opted=vggt_opt_enabled(options)
+        from .mamma_selection import validate_selection
+        self.mamma_person_selection=validate_selection(options.get('person_selection'))
         people=options.get('people',0);height=options.get('height_m',1.7)
         if isinstance(people,bool) or not isinstance(people,int) or not 0<=people<=8:
             raise ValueError('Invalid saved MAMMA person count.')
@@ -427,8 +475,18 @@ class MammaWorkspace:
         self.mamma_camera_mode.setEnabled(not self.busy)
         self.mamma_vggt_opt.setEnabled(not self.busy and not manual)
         self.mamma_height.setEnabled(not self.busy and not manual)
-        self.mamma_people.setEnabled(not self.busy)
+        self.mamma_people.setEnabled(not self.busy and self.mamma_person_selection is None)
+        self.sync_mamma_person_controls()
         if hasattr(self,'readiness'):self.update_readiness()
+
+    def sync_mamma_person_controls(self):
+        available=not self.busy and not self.mamma_pending and not self.contact_saving
+        self.mamma_select_person.setEnabled(available and len(self.mamma_inputs)>=2 and not self._mamma_missing_sources)
+        selected=self.mamma_person_selection is not None
+        self.mamma_clear_person.setVisible(selected)
+        self.mamma_clear_person.setEnabled(available)
+        self.mamma_people.setEnabled(available and not selected)
+        self.mamma_person_note.setText('Selected people are marked in every camera. Reconstruct 3D to apply.' if selected else 'Automatic person detection. Use Select People to choose whom to track.')
 
     def run_mamma(self):
         from .offline_jobs import camera_root, write_jobs
@@ -456,6 +514,8 @@ class MammaWorkspace:
             if not self.ready_for_interpolation(interpolation):
                 return
             first,end=self.processing_range()
+            from .mamma_selection import validate_selection
+            validate_selection(options.get('person_selection'),self.mamma_inputs,first,end,check_sources=True)
             root = self.workspace_root or camera_root(self.mamma_inputs)
             _, jobs = write_jobs('mamma', dict(root=str(root), inputs=self.mamma_inputs,
                                  start=first, end=end, options=options, active_camera=self.mamma_active_camera,
@@ -467,10 +527,11 @@ class MammaWorkspace:
 
     def sync_mamma_controls(self):
         mamma=self.model_choice.currentData()=='mamma'
+        self.sync_mamma_person_controls()
         self.find_person_button.setVisible(not mamma)
         from .people_ui import PEOPLE_HELP
         self.people_help_dialog.setText(
-            'MAMMA detects and matches people across the camera videos during Reconstruct 3D. Find person is not needed. '
+            'Use Select People in MAMMA settings and mark each person in every camera. Clear Person Selection restores automatic detection. '
             'Set People to 0 for automatic detection, or 1-8 for the expected number of people. The first camera should show the intended people clearly.\n\n'
             'After reconstruction, check rows to show people and select a row to edit its contact timings. '
             'Right-click to rename; click the color square to change its preview color. Source motion is preserved.' if mamma else PEOPLE_HELP)

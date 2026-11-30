@@ -103,7 +103,8 @@ def prepare_take(take, bundle, emit, camera_cache, videos, *, index=None, first=
     nested = work / 'fbx-request.json'
     nested.write_text(json.dumps([{**row, 'target': str(work / fbx_name), 'place_at_origin': False,
                                   'symmetric_rest': False, 'prepend_tpose': prepend}]), encoding='utf-8')
-    export_fbx(nested, emit)
+    # Keep motion, synchronized mesh and camera in their recorded coordinates.
+    export_fbx(nested, emit, align_floor=False)
 
     surface=None
     if take.info.get('source_model')=='flowhmr' or take.info.get('representation')=='smplh':

@@ -27,10 +27,15 @@ def workflow_catalog():
             stages = (*stages, 'pear_align')
         if key == 'prompthmr':
             stages = (*stages, 'prompthmr_camera_assets')
+            from .prompthmr_models import GEO_CALIB_KEY
         keys = {model for stage in stages for model in STAGE_REQUIREMENTS.get(stage, ())}
+        if key == 'prompthmr':
+            keys.add(GEO_CALIB_KEY)
+        if key == 'vidihand2':
+            keys.update(STAGE_REQUIREMENTS['flow_camera'])
         if key == 'flowhmr':
             keys.update(('flow_metadata', *MODEL_KEYS))
-        if not tool.live:
+        if key != 'vidihand2' and not tool.live:
             from .rife_video import MODEL_KEY
             keys.add(MODEL_KEY)
         catalog[key] = keys
