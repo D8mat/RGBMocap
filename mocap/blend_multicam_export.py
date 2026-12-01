@@ -36,7 +36,7 @@ def run(request, emit=lambda *a, **k: None):
         kind=spec['kind']
         selected=scene_take_rows(people,spec['people'],spec.get('takes'))
         n=int(state['frames']);fps=float(state['fps']);actors=[]
-        if not 1<=n<=5000 or not np.isfinite(fps) or fps<=0:raise ValueError('Invalid MAMMA scene timing')
+        if not 1<=n<=9000 or not np.isfinite(fps) or fps<=0:raise ValueError('Invalid MAMMA scene timing')
         for person,take in selected:
             p=safe_child(root,take['project']);meta=read(track(p/'project.json'))
             source=selected_export(p,kind)

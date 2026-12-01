@@ -14,7 +14,7 @@ from .result_artifacts import file_stat
 from .resource_cache import code_hash
 
 VERSION=1
-MAX_FRAMES=5000  # Pinned FlowHMR per-branch RoPE table; 30 fps.
+MAX_FRAMES=9000  # Five minutes at the working rate of 30 fps.
 ASSET_LINKS={
     'flowhmr':'checkpoints/flowhmr_latest/flowhmr_latest.ckpt',
     'flow_config':'checkpoints/flowhmr_latest/config.yml',
@@ -42,7 +42,7 @@ def camera_interval(frames,requested=0):
 
 
 def validate_length(frames):
-    """Retain the pinned model's real context limit, without memory estimates."""
+    """Validate the five-minute working clip limit."""
     if frames<1:raise ValueError('The motion clip is empty')
     if frames>MAX_FRAMES:
         raise ValueError(f'FlowHMR supports up to {MAX_FRAMES:,} frames ({MAX_FRAMES/30:.1f} seconds at 30 fps). Trim the timeline clip; full temporal context is retained.')
@@ -173,6 +173,7 @@ def identity(project,stage):
     if stage=='flow_features':
         for name in ('flow_sam.py','flow_fast_sam.py','flow_sam_batch.py','flow_hand_sampling.py','batch_prefetch.py'):code[name]=code_hash(ROOT/'mocap'/name)
     if stage=='flowhmr':
+        code['flow_context.py']=sha256(ROOT/'mocap/flow_context.py')
         for name in ('network/hymotion_mmdit_for_v2m.py','network/token_refiner.py','network/mmdit/query_batched_attention.py'):
             code[name]=code_hash(UPSTREAM/'FlowHMR/flowhmr'/name)
     if stage=='flow_features':
@@ -377,6 +378,8 @@ def infer(project,emit):
             raise ValueError('FlowHMR checkpoint is missing required learned parameters. Repair its checkpoint and configuration.')
         return pipeline
     pipeline=acquire(model_key('flowhmr',checkpoint,BY_KEY['flow_config'].path),build)
+    from .flow_context import extend_context
+    extend_context(pipeline, n)
     emit('info',message='FlowHMR attention: query batches of 256; FP32, full temporal context, 20 ODE steps.')
     emit('progress',current=0,total=20,message='FlowHMR: integrate 20 ODE steps')
     from .flow_camera import relative_camera

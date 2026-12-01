@@ -106,7 +106,7 @@ def run(project,emit):
     from .model_session import set_memory_budget
     from .compute_policy import configure_worker_cpu
     project=Path(project).resolve();state=json.loads((project/'project.json').read_text(encoding='utf-8'));n=state['frames']
-    if state.get('pipeline',{}).get('model')!='flowhmr' or not enabled(project) or not 1<=n<=5000:
+    if state.get('pipeline',{}).get('model')!='flowhmr' or not enabled(project) or not 1<=n<=9000:
         raise ValueError('Invalid FlowHMR HaMeR project')
     identity=hand_identity(project)
     boxes=np.load(project/'flow_hand_boxes.npy',allow_pickle=False)

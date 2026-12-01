@@ -1,7 +1,7 @@
 """GPU skinning for imported characters; only a compact bone palette changes per frame."""
 import numpy as np
 from PySide6.QtOpenGL import QOpenGLShader,QOpenGLBuffer,QOpenGLTexture
-from PySide6.QtGui import QImage,QMatrix4x4,QVector4D
+from PySide6.QtGui import QImage,QMatrix4x4,QVector4D,QVector2D
 from .mesh_gl import MeshRenderer
 
 SKIN='''#version 430 core
@@ -41,8 +41,8 @@ n=mat3(sceneTransform)*v.normal.xyz;uv=corner.yz;}'''
 TEXTURE_FRAGMENT='''#version 430 core
 in vec3 n;in vec2 uv;out vec4 color;
 uniform sampler2D baseTexture;uniform bool hasTexture;uniform vec4 baseColor;
-uniform bool colorOverride;uniform bool tintTexture;
-void main(){vec4 c=hasTexture?texture(baseTexture,uv):baseColor;
+uniform bool colorOverride;uniform bool tintTexture;uniform vec2 uvScale;uniform vec2 uvOffset;
+void main(){vec4 c=hasTexture?texture(baseTexture,uv*uvScale+uvOffset):baseColor;
 if(c.a<.1)discard;
 if(colorOverride)c.rgb=tintTexture&&hasTexture?c.rgb*baseColor.rgb:baseColor.rgb;
 float light=.60+.35*max(0,dot(normalize(n),normalize(vec3(-.4,.8,-.6))));
@@ -98,7 +98,7 @@ class CharacterRenderer(MeshRenderer):
         self.asset_key=asset['key'];self.frame_key=None
         self.check('character load')
 
-    def draw(self,eye,basis,width,height,color=(.71,.71,.71),transform=None,clear_depth=True,material_overrides=None,mvp=None):
+    def draw(self,eye,basis,width,height,color=(.71,.71,.71),transform=None,clear_depth=True,material_overrides=None,mvp=None,textured=True):
         if not self.batches:
             return super().draw(eye,basis,width,height,color,transform,clear_depth,mvp=mvp)
         projection=QMatrix4x4();projection.perspective(40,width/max(1,height),.03,2000)
@@ -114,12 +114,15 @@ class CharacterRenderer(MeshRenderer):
         self.vao.bind()
         for index,batch in enumerate(self.batches):
             override=(material_overrides or {}).get(str(index))
-            texture=self.textures.get(batch['image'])
+            from .preview_material import settings
+            value=settings(batch,override,textured)
+            texture=self.textures.get(value['image'])
             gl.glUniform1i(shader.uniformLocation('hasTexture'),int(texture is not None))
-            rgba=(*override['color'],batch['color'][3]) if override else batch['color']
-            gl.glUniform1i(shader.uniformLocation('colorOverride'),int(override is not None))
-            gl.glUniform1i(shader.uniformLocation('tintTexture'),int(bool(override and override.get('tint'))))
-            shader.setUniformValue('baseColor',QVector4D(*rgba))
+            gl.glUniform1i(shader.uniformLocation('colorOverride'),int(value['colored']))
+            gl.glUniform1i(shader.uniformLocation('tintTexture'),int(value['tint']))
+            shader.setUniformValue('baseColor',QVector4D(*value['rgba']))
+            shader.setUniformValue('uvScale',QVector2D(*value['scale']))
+            shader.setUniformValue('uvOffset',QVector2D(*value['offset']))
             if texture:texture.bind(0)
             gl.glDrawArrays(0x4,batch['start'],batch['count'])
         gl.glBindTexture(0x0DE1,0)

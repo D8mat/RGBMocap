@@ -131,6 +131,8 @@ def prepare(source: Path, start: float = 0.0, end: float | None = None, motion_t
     end = info['duration']+offset if end is None else min(end, info['duration']+offset)
     if start < offset or end <= start:
         raise ValueError("Check the start and end of the processing range.")
+    if end - start > 300 + 1e-6:
+        raise ValueError('Trim the processing range to at most 5 minutes (300 seconds).')
     from .rife_video import recipe
     interpolation = recipe(rife, info['fps'])
     root=workspace.model_project(saved_root,motion_tool,saved)

@@ -291,6 +291,13 @@ def build_workspace(w):
                 w.motion_view.checker_floor_tile_size=value;w.motion_view.update()
             w.floor_tile_size.valueChanged.connect(set_floor_tile_size)
             viewport_footer.addWidget(w.floor_tile_size)
+    textured = QCheckBox('Textured')
+    textured.setChecked(w.motion_view.textured_characters)
+    textured.setToolTip('Display imported character textures. Turn off for solid material colors. Included in playblast.')
+    w.viewport_checks['textured_characters']=textured
+    def set_textured(value):
+        w.motion_view.textured_characters=value;w.motion_view.update()
+    textured.toggled.connect(set_textured);viewport_footer.addWidget(textured)
     w.follow_actor = QCheckBox("Follow Actor")
     w.follow_actor.setToolTip(tooltip_text('Move the viewing camera with the person during playback. Does not change the animation.'))
     w.follow_actor.setChecked(True)

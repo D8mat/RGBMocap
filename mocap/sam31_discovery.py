@@ -52,7 +52,7 @@ def selected_ids(outputs, points):
 def discover(project, prompt, anchor_time, points, emit, *, force_offload=False):
     import cv2
     import torch
-    from . import sam31_engine
+    from . import sam31_engine, sam31_video
     from .compute_policy import configure_worker_cpu
     from .memory_mode import announce, available_vram, decide, requested_mode
     from .model_session import set_memory_budget
@@ -65,8 +65,8 @@ def discover(project, prompt, anchor_time, points, emit, *, force_offload=False)
     count, width, height = (manifest.get(key) for key in ('frames', 'width', 'height'))
     if any(type(value) is not int or value < 1 for value in (count, width, height)):
         raise ValueError('SAM 3.1 needs the prepared working video for this motion model.')
-    if not 1 <= count <= 5000:
-        raise ValueError('Trim SAM 3.1 discovery to 5,000 working frames or fewer.')
+    if not 1 <= count <= 9000:
+        raise ValueError('Trim SAM 3.1 discovery to 9,000 working frames or fewer.')
     seed = 0
     if points:
         if not manifest['start'] <= anchor_time < manifest['end']:
@@ -79,7 +79,7 @@ def discover(project, prompt, anchor_time, points, emit, *, force_offload=False)
         raise ValueError('Prepare the SAM 3.1 checkpoint in Model Manager.')
     folder = location()
     identity = [media_receipt(project), REVISION, weight.expected_sha256, str(torch.__version__),
-                sha256(Path(__file__)), sha256(Path(sam31_engine.__file__)),
+                sha256(Path(__file__)), sha256(Path(sam31_engine.__file__)), sha256(Path(sam31_video.__file__)),
                 sha256(Path(__file__).with_name('person_tracking.py')), prompt, seed, points]
     digest = hashlib.sha256(json.dumps(identity).encode()).hexdigest()
     try:
@@ -111,7 +111,8 @@ def discover(project, prompt, anchor_time, points, emit, *, force_offload=False)
     try:
         predictor = sam31_engine.predictor(weight.path, folder)
         scope = sam31_engine.offload_tracking(predictor) if use_offload else nullcontext()
-        with scope:
+        emit('info', message='SAM 3.1: bounded video cache (192 MiB maximum), continuous person IDs.')
+        with scope, sam31_video.bounded_video_loading():
             result = _track(project, manifest, predictor, digest, prompt, seed, points, emit)
     except torch.cuda.OutOfMemoryError as error:
         if use_offload:

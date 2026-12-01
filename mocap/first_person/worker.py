@@ -37,11 +37,15 @@ def decode_video(video):
             raise ValueError("The input video does not provide valid dimensions and FPS.")
         scale = min(1., 960./max(width,height))
         size = (round(width*scale), round(height*scale))
+        if float(meta.get('duration') or 0.) > 300 + 1e-6:
+            raise ValueError('Trim ViDiHand2 to at most 5 minutes (300 seconds).')
         budget = MAX_VIDEO_BYTES // (size[0]*size[1]*3)
         if float(meta.get("duration") or 0.) * fps > budget + fps:
             raise ValueError("The decoded clip exceeds the memory budget. Trim it to a shorter take.")
         frames = []
         for raw in reader:
+            if len(frames) >= round(300 * fps):
+                raise ValueError('Trim ViDiHand2 to at most 5 minutes (300 seconds).')
             if len(frames) >= budget:
                 raise ValueError("The decoded clip exceeds the memory budget. Trim it to a shorter take.")
             image = np.frombuffer(raw,dtype=np.uint8).reshape(height,width,3)

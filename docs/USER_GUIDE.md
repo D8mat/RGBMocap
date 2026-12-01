@@ -951,11 +951,11 @@ selection lists retain their own normal scrolling.
 Processing shows the current step, progress and elapsed time. **Step left** estimates
 the current step; **Total left** estimates the queue when timing data is available.
 Use **Console** for details and errors. Loading or unmeasured work shows activity
-instead of an invented percentage. FlowHMR is limited to 5,000 frames per take
-(about 166.7 seconds); available memory may require a shorter clip. MAMMA's
-adapter accepts 4–5,000 common frames and at most eight people. It requires
+instead of an invented percentage. FlowHMR is limited to 9,000 frames per take
+(about 300 seconds (5 minutes)); available memory may require a shorter clip. MAMMA's
+adapter accepts 4–9,000 common frames and at most eight people. It requires
 two or more synchronized fixed-camera videos, with no fixed camera-count
-maximum. PromptHMR accepts one fixed- or moving-camera video, 4–5,000 working frames at
+maximum. PromptHMR accepts one fixed- or moving-camera video, 4–9,000 working frames at
 30 fps and up to eight people. Four thumbnails per row is only a layout choice. These limits do not
 guarantee that a workload fits RAM or VRAM.
 

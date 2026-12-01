@@ -88,8 +88,8 @@ def prepare(path,job):
     absent = [BY_KEY[key].name for key in keys if not ready(BY_KEY[key])]
     if absent:raise ValueError('Prepare these models in Model Manager: '+', '.join(absent))
     info=probe(Path(job['video']));n=round((job['end']-job['start'])*30)
-    if job['end']>info['duration']+1e-3 or not 4<=n<=5000:
-        raise ValueError('Use a trim of 4–5,000 frames (at 30 fps) within the source video. No frames were dropped.')
+    if job['end']>info['duration']+1e-3 or not 4<=n<=9000:
+        raise ValueError('Use a trim of 4–9,000 frames (at 30 fps) within the source video. No frames were dropped.')
     interpolation = recipe(job.get('interpolation') == RECIPE, info['fps'])
     job['interpolation'] = interpolation
     identity=dict(version=1,input=dict(path=job['video'],stat=file_stat(job['video'])),start=job['start'],frames=n,

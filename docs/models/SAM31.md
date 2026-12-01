@@ -35,8 +35,8 @@ live detector.
 
 ## Track people
 
-1. Open a video and trim it to at most **5,000 working frames** at 30 fps
-   (about one minute). If you plan to mark people, pause at a clear frame
+1. Open a video and trim it to at most **9,000 working frames** at 30 fps
+   (five minutes). If you plan to mark people, pause at a clear frame
    inside the trim where they are visible.
 2. Select **SAM 3.1** and click **Find person**. Enter a text prompt and
    optionally mark people in the dialog.
@@ -88,3 +88,22 @@ tracking settings. Find person runs separately from 3D reconstruction.
 
 See [recorded validation](../VALIDATION.md#sam-31-person-discovery-2026-11-10)
 for the tested workflows and the [CPU offloading results](../VALIDATION.md#sam-31-cpu-offloading-2026-11-15).
+
+## Bounded video loading (fork)
+
+The OpenCV input loader now decodes frames on demand, with an LRU cache of
+at most 16 frames and a 192 MiB cache budget. This replaces eager loading of
+the entire video and its full float32 copy. Resolution, normalization and
+frame indices match the pinned upstream loader. Forward and reverse passes
+share the same tracker session and person IDs; no seam matching is needed.
+The cache budget covers decoded input frames only, not model weights,
+tracking history, detector features or returned batches. Resource Safety
+and existing CPU/GPU offloading remain active. Very long or crowded clips
+may still require a shorter trim. This is not independently reset segment
+tracking or a guarantee that all five-minute videos fit in memory.
+
+Validation: exact pixel equality against the upstream loader for sequential,
+reverse, random and batched reads; bounded cache; decoder closure and patch
+restoration after cancellation. See tools/test_sam31_video.py.
+
+GPU smoke test: two detected people, 24 frames, prompt at frame 12; both forward and backward propagation completed with CPU tracking offload. Full five-minute tracking has not been tested.

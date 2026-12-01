@@ -81,6 +81,10 @@ class MultiViewport(QObject):
             follow = QCheckBox('Follow Actor'); follow.setToolTip('Follow the actor selected in People. Turn off for a fixed scene view.')
             follow.toggled.connect(view.set_follow)
             frame = QPushButton('Frame All'); frame.clicked.connect(view.frame_all)
+            textured=QCheckBox('Textured');textured.setChecked(view.textured_characters)
+            def set_textured(value, target=view):
+                target.textured_characters=value;target.update()
+            textured.toggled.connect(set_textured);footer.addWidget(textured)
             footer.addWidget(follow); footer.addWidget(frame); box.addLayout(footer)
             self.splitter.addWidget(panel)
             self.views.append(view); self.panels.append(panel)

@@ -45,8 +45,8 @@ class GemXWorkspace:
             if not self.ready_for_interpolation(interpolation):
                 return
             start, end = self.processing_range()
-            if not 4 <= round((end - start) * 30) <= 5000:
-                raise ValueError('Trim to 4–5,000 frames at 30 fps (up to 166.7 seconds).')
+            if not 4 <= round((end - start) * 30) <= 9000:
+                raise ValueError('Trim to 4–9,000 frames at 30 fps (up to 300 seconds (5 minutes)).')
             root = self.workspace_root or single_root(self.video_path, self.info)
             _, jobs = write_jobs('gemx', dict(root=str(root), video=str(self.video_path),
                                  start=start, end=end, interpolation=interpolation,

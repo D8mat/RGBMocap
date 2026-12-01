@@ -3,7 +3,7 @@ from pathlib import Path
 import time
 
 from PySide6.QtCore import QObject, QTimer, Qt, Signal
-from PySide6.QtWidgets import QDialog, QFileDialog, QLabel, QMessageBox, QProgressBar, QPushButton, QVBoxLayout
+from PySide6.QtWidgets import QDialog, QFileDialog, QLabel, QMessageBox, QProgressBar, QPushButton, QVBoxLayout, QInputDialog
 
 from .preview_export import PreviewEncoder, output_layout
 
@@ -42,10 +42,12 @@ class ExportProgress(QDialog):
 
 
 class PreviewExport(QObject):
-    def __init__(self, window, destination, resume=False, viewport_only=False):
+    def __init__(self, window, destination, resume=False, viewport_only=False, camera_views=None):
         super().__init__(window)
         self.window, self.destination, self.resume = window, Path(destination), resume
         self.viewport_only = viewport_only
+        self.camera_views = list(camera_views or [window.video_view])
+        self.camera_sources = [(v.decoder, v.generation) for v in self.camera_views]
         self.writer = None
         self.error = None
         self.cancelling = self.close_window = False
@@ -79,8 +81,9 @@ class PreviewExport(QObject):
         self.timer = QTimer(self)
         self.timer.setInterval(100)
         self.timer.timeout.connect(self.check)
-        window.video_view.decode_error.connect(self.decode_failed)
-        window.video_view.frame_presented.connect(self.video_ready)
+        for video in self.camera_views:
+            video.decode_error.connect(self.decode_failed)
+            video.frame_presented.connect(self.video_ready)
         window.character_loader.failed.connect(self.character_failed)
 
     def scene_context(self):
@@ -148,6 +151,8 @@ class PreviewExport(QObject):
         w.slider.setValue(self.target)
         w.slider.blockSignals(False)
         w.seek(self.target)
+        for video in self.camera_views:
+            video.seek(self.target)
         QTimer.singleShot(0, self.check)
 
     def decode_failed(self, message):
@@ -190,7 +195,10 @@ class PreviewExport(QObject):
             self.fail('The viewport size changed during export. Please try again.');return
         if self.scene_context() != self.context:
             self.fail('The displayed motion changed during export. Please try again.');return
-        if video.frame is None or video.index != self.target or view.index != self.target:
+        if any(v.decoder is not source or v.generation != generation
+               for v, (source, generation) in zip(self.camera_views, self.camera_sources)):
+            self.fail('A camera video changed during export.');return
+        if any(v.frame is None or v.index != self.target for v in self.camera_views) or view.index != self.target:
             if time.monotonic() - self.wait_started > 30:
                 self.fail('Timed out waiting for the matching video and 3D frame.')
             return
@@ -211,15 +219,16 @@ class PreviewExport(QObject):
                 image = view.grab().toImage()
             if image.isNull():
                 raise RuntimeError('Cannot capture the current 3D viewport.')
+            frames = [v.frame for v in self.camera_views]
             if self.writer is None:
-                self.writer = PreviewEncoder(self.destination, output_layout(video.frame, image, self.viewport_only), self.fps,
+                self.writer = PreviewEncoder(self.destination, output_layout(frames, image, self.viewport_only), self.fps,
                     total, self.audio, self.audio_start, self)
                 self.writer.frame_written.connect(self.written)
                 self.writer.finished.connect(self.finish)
                 self.writer.start()
                 w.log.append(f'Export Preview: {total} frames at {self.fps:g} fps → {self.destination}')
             self.phase = 'writing'
-            self.writer.submit(self.target, video.frame, image)
+            self.writer.submit(self.target, frames, image)
         except Exception as exc:
             self.fail(str(exc))
 
@@ -245,8 +254,9 @@ class PreviewExport(QObject):
         self.timer.stop()
         w = self.window
         try:
-            w.video_view.decode_error.disconnect(self.decode_failed)
-            w.video_view.frame_presented.disconnect(self.video_ready)
+            for video in self.camera_views:
+                video.decode_error.disconnect(self.decode_failed)
+                video.frame_presented.disconnect(self.video_ready)
             w.character_loader.failed.disconnect(self.character_failed)
         except RuntimeError:
             pass
@@ -307,6 +317,17 @@ class PreviewExportWorkspace:
             return
         resume = self.timer.isActive()
         self.stop_playback()
+        camera_views = None
+        panel = getattr(self, 'mamma_video_pair', None)
+        visible = [v for v in getattr(panel, 'all_videos', []) if v.isVisible() and v.decoder is not None]
+        if not viewport_only and self.model_choice.currentData() == 'mamma' and len(visible) > 1:
+            mode, ok = QInputDialog.getItem(self, 'Export Preview — Cameras',
+                'Cameras on the left, 3D viewport on the right. Camera videos have no overlays.',
+                ['Visible cameras stacked + 3D viewport', 'Selected camera + 3D viewport'], 0, False)
+            if not ok:
+                if resume:self.toggle_play()
+                return
+            if mode.startswith('Visible'):camera_views = visible
         picker = QFileDialog(self, 'Viewport Playblast' if viewport_only else 'Export Preview')
         picker.setAcceptMode(QFileDialog.AcceptSave)
         picker.setNameFilter('MP4 video (*.mp4)')
@@ -316,13 +337,13 @@ class PreviewExportWorkspace:
             if resume:self.toggle_play()
             return
         try:
-            self.start_preview_export(picker.selectedFiles()[0], resume=resume, viewport_only=viewport_only)
+            self.start_preview_export(picker.selectedFiles()[0], resume=resume, viewport_only=viewport_only, camera_views=camera_views)
         except (OSError, ValueError, RuntimeError) as exc:
             self.status.setText('Cannot export preview: ' + str(exc))
             QMessageBox.warning(self, 'Export Preview', str(exc))
             if resume:self.toggle_play()
 
-    def start_preview_export(self, destination, *, resume=None, viewport_only=False):
+    def start_preview_export(self, destination, *, resume=None, viewport_only=False, camera_views=None):
         if not self.preview_export_available():
             raise ValueError('Load an offline motion and its video before exporting a preview. PEAR is not supported.')
         path = Path(destination).resolve()
@@ -336,7 +357,7 @@ class PreviewExportWorkspace:
             raise ValueError('The timeline trim is invalid.')
         from .video import executable
         executable('ffmpeg')
-        controller = PreviewExport(self, path, self.timer.isActive() if resume is None else resume, viewport_only=viewport_only)
+        controller = PreviewExport(self, path, self.timer.isActive() if resume is None else resume, viewport_only=viewport_only, camera_views=camera_views)
         self._preview_export = controller
         self.export_preview_action.setEnabled(False)
         self.playblast_action.setEnabled(False)

@@ -123,8 +123,8 @@ def request_for(args, video):
     first = 0.0 if args.start is None else args.start
     last = duration if args.end is None else args.end
     if (not math.isfinite(first) or not math.isfinite(last) or not 0 <= first < last <= duration + 1e-6
-            or not 4 <= round((last - first) * 30) <= 5000):
-        raise ValueError('Choose 4–5000 frames at 30 fps within the common video range.')
+            or not 4 <= round((last - first) * 30) <= 9000):
+        raise ValueError('Choose 4–9000 frames at 30 fps within the common video range.')
     last = min(duration, last)
     exmr, correction, compute = chosen_settings(args, state)
     selected = state.get('pipeline', {}).get('result', 'corrected_initial')

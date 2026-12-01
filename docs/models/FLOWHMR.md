@@ -172,7 +172,7 @@ used another 2.13 GiB of allocated VRAM. These are one-PC observations.
    [retarget an imported character](../USER_GUIDE.md#character-retargeting).
 
 The working clip is 30 fps; the source video is preserved. The app supports up
-to **5,000 frames per take** (about 166.7 seconds at 30 fps), but available memory
+to **9,000 frames per take** (about 300 seconds (5 minutes) at 30 fps), but available memory
 may require a shorter take. Results are kept under the project's `flowhmr/`
 folder. **Save Project As** copies saved work; switching models keeps their
 results separate.

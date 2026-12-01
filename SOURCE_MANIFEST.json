@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "purpose": "Public source distribution; excludes model weights and runtime binaries",
   "version": "git-source",
   "files": [
@@ -221,8 +221,8 @@
     },
     {
       "path": "docs/AGENT_GUIDE.md",
-      "bytes": 124348,
-      "sha256": "3c21592b02e4bb89910b87fbd0a81b94eb64abdc51d8ef0886b67af78182116c"
+      "bytes": 124358,
+      "sha256": "bb8cb6ca2da84222ad8a828929a932bc372d54ca38ef910ea1bef56c9f9293f7"
     },
     {
       "path": "docs/BUILD.md",
@@ -260,19 +260,24 @@
       "sha256": "4396da83e421894896f8cd682a2fe235629c4a294b652a8a2848e55cdf0d30a1"
     },
     {
+      "path": "docs/FIVE_MINUTE_LIMITS.md",
+      "bytes": 1144,
+      "sha256": "affdbab354d467f547fb9e8537b04bf9ec4214c5808cf30e5206d5579c716d47"
+    },
+    {
       "path": "docs/KINECT.md",
       "bytes": 5973,
       "sha256": "4a147b1fa9577281b72e830f8e180763bfa56441a522af8c9420928c8133e608"
     },
     {
       "path": "docs/MAMMA.md",
-      "bytes": 28855,
-      "sha256": "61be9cc79cca3db037e91bb850621372cc1688fcc3c758416e3f923d963057f3"
+      "bytes": 28865,
+      "sha256": "225d76229f980ef935bfd5a5432c460692c79ae58a1147dd6af3bd61857eb8e4"
     },
     {
       "path": "docs/MAMMA_AGENT_SETUP.md",
-      "bytes": 22466,
-      "sha256": "f9bf6d9cd67e88a489be165517bee23b62533ea50848d360f685655f36e539a4"
+      "bytes": 22838,
+      "sha256": "d2ba5710a9ec65202c40a3b613a6eaa852f8a0c9683cc381ee8d60dc5bc8eb9a"
     },
     {
       "path": "docs/MAX_PLUGIN_VALIDATION.md",
@@ -326,8 +331,8 @@
     },
     {
       "path": "docs/USER_GUIDE.md",
-      "bytes": 124261,
-      "sha256": "cbbaf731e6c2ea679522de31a5c6ae302ca34c290ef8033aff8915b98d6af5a7"
+      "bytes": 124271,
+      "sha256": "6f054ef77ac576fd2519f75e14c978f5eca6149a0cf1dc469160241aa768ebd3"
     },
     {
       "path": "docs/VALIDATION.md",
@@ -386,13 +391,13 @@
     },
     {
       "path": "docs/models/FLOWHMR.md",
-      "bytes": 20627,
-      "sha256": "136e80b3471809b10ac28328fd36d231499e9294e3d2630d3c6241d237597587"
+      "bytes": 20936,
+      "sha256": "ece3b063d8fd11bd71b6a74a33b95b4e6cb9b42ba3b1f6466ce4cfe966c63863"
     },
     {
       "path": "docs/models/GEMX.md",
-      "bytes": 7680,
-      "sha256": "b4ad4af470fed93c4ad0e1d9f32227e04c5ff351aea69046f6afd30bd3019d3a"
+      "bytes": 7803,
+      "sha256": "e37dc4dfdac37848643b3f9bc2435500804b5265b6ee331088170be379a3ba0c"
     },
     {
       "path": "docs/models/GVHMR.md",
@@ -407,7 +412,7 @@
     {
       "path": "docs/models/PROMPTHMR.md",
       "bytes": 25793,
-      "sha256": "1c7d6e27c1de6408868e2f529ccdfdfc6b90352697f9a3fbfb2400cbc1c95483"
+      "sha256": "2f29fc62200b8c747cfea07ab8cfc5fcd9ce9f6ba8cd06d97a27028c2ee8b678"
     },
     {
       "path": "docs/models/README.md",
@@ -416,8 +421,8 @@
     },
     {
       "path": "docs/models/SAM31.md",
-      "bytes": 4846,
-      "sha256": "184da3df1ba86658d733697acc0603fb2dba2a5e6d8ca7c3a08a7041702d7916"
+      "bytes": 6127,
+      "sha256": "7581b2f466d74c590045aada076f257cc4b0d4c91b11e18cdeb144614d1036c1"
     },
     {
       "path": "docs/samples/character-retargeting.jpg",
@@ -1462,7 +1467,7 @@
     {
       "path": "mocap/blend_multicam_export.py",
       "bytes": 10716,
-      "sha256": "d1823ad44a49b7c1d19eb9f19af5d10e46a9c749737df1341f8fb5e72a3de7b6"
+      "sha256": "f9e930b608e237e917a8b495c7897ba6bc85865bb87d519e619b693ec3e819ac"
     },
     {
       "path": "mocap/blend_multicam_scene.py",
@@ -1576,13 +1581,13 @@
     },
     {
       "path": "mocap/character_gl.py",
-      "bytes": 7734,
-      "sha256": "00c4561a8e59d8bb3ba336ebd586b2a999e3e20e9ff72349b6eab9a5f307dea4"
+      "bytes": 8097,
+      "sha256": "e04aa900e71161868f44859001a04f12b0ca243733a917ae9d47b3c3165b24e3"
     },
     {
       "path": "mocap/character_materials.py",
-      "bytes": 3731,
-      "sha256": "0ba3d1d8c50fefd81a38b72d96de9f9b0f0f2757b547d968afa04103d01bd7c3"
+      "bytes": 6184,
+      "sha256": "cc5114e34d7305a4d1adc3415c1a66d825d7b0393c874bcb8ccf7634ba702071"
     },
     {
       "path": "mocap/character_position.py",
@@ -1596,8 +1601,8 @@
     },
     {
       "path": "mocap/character_ui.py",
-      "bytes": 26987,
-      "sha256": "18e9d705dafccf899045f3eb90adf149cf83a72f786788c0281c2978c4d81ec1"
+      "bytes": 26992,
+      "sha256": "e3527ab62562c55c244d637a0f5447e2aa928fad395f05679b3f1a26e7d97566"
     },
     {
       "path": "mocap/checker_floor.py",
@@ -1921,8 +1926,8 @@
     },
     {
       "path": "mocap/first_person/worker.py",
-      "bytes": 11480,
-      "sha256": "29b5db2a750447166837a70e53595c0b19cd48f335ded934cb35ae2a41effde2"
+      "bytes": 12023,
+      "sha256": "14ebbc9d83f363e3d738ea042988c60e4413122ecd749eac83f292251b9b88d5"
     },
     {
       "path": "mocap/first_person/workspace.py",
@@ -1936,13 +1941,18 @@
     },
     {
       "path": "mocap/flow_backend.py",
-      "bytes": 33472,
-      "sha256": "a4b2f25bb903f7b64926d9003f948644cc8c87c2aa1c9bef541ed9d69fd09e12"
+      "bytes": 33592,
+      "sha256": "5b120ae3fbe937c41c03628b99f6a084590923ef836e6b0740f4734d57e03477"
     },
     {
       "path": "mocap/flow_camera.py",
       "bytes": 1802,
       "sha256": "63f165e1a72143b4e906c2e6b5ea1e003e0c8772d78c08de949a9ec73e27a44b"
+    },
+    {
+      "path": "mocap/flow_context.py",
+      "bytes": 1343,
+      "sha256": "ec770090e5526afb4ac11203ab1ba25e07ec144360a7857f6ca1dcbb964f5684"
     },
     {
       "path": "mocap/flow_correction.py",
@@ -1966,8 +1976,8 @@
     },
     {
       "path": "mocap/flow_hamer.py",
-      "bytes": 11120,
-      "sha256": "b82861ea8496949c3b7d914a4b6eecf6400e61dcc008a188e2b7504c317a3012"
+      "bytes": 11300,
+      "sha256": "8bb1d70d72c0696291fd1e40421f35c9dc72aa66fc70560d65f393589c1c9747"
     },
     {
       "path": "mocap/flow_hamer_entry.py",
@@ -2041,13 +2051,13 @@
     },
     {
       "path": "mocap/gemx_pipeline.py",
-      "bytes": 15990,
-      "sha256": "b34313423f19b9c3c49bd9a6496271b39557958cdc141b34c2f417660d216c59"
+      "bytes": 16292,
+      "sha256": "454bfc41ac81cb8af3d941e571bf0c73b408e6009f08307287a5c017680e85b0"
     },
     {
       "path": "mocap/gemx_result.py",
-      "bytes": 6321,
-      "sha256": "3851516f598a2f7278530a55020f732f934a022620c0344b52ee01d2d92622a8"
+      "bytes": 6454,
+      "sha256": "48c298d2151eac08cc7cda9371b0aaa95fc6cc8c0d3649cbd8ee6742509e3299"
     },
     {
       "path": "mocap/gemx_retarget.py",
@@ -2066,8 +2076,8 @@
     },
     {
       "path": "mocap/gemx_ui.py",
-      "bytes": 2574,
-      "sha256": "b5b63dfa779301e8789ad2f386beab1ed458a45d61253602b0418e6967c073f0"
+      "bytes": 2640,
+      "sha256": "28f6e485f3604fa4a4045e8b01367420128f17d45522215c0730b93476f50c7b"
     },
     {
       "path": "mocap/gpu_offload.py",
@@ -2166,8 +2176,8 @@
     },
     {
       "path": "mocap/mamma_gravity_worker.py",
-      "bytes": 5870,
-      "sha256": "9e0ec3f4ff9d094e517ee766cd1abfcef183e792b03a8607eef9b10b5410b500"
+      "bytes": 5953,
+      "sha256": "7b35b3f923be6e08db7cecbd35937abf632b0bc83c17b3bc7c7aaa59ee12251b"
     },
     {
       "path": "mocap/mamma_inputs.py",
@@ -2192,7 +2202,7 @@
     {
       "path": "mocap/mamma_pipeline.py",
       "bytes": 22030,
-      "sha256": "04c299fd067f4b448bc833723803937b44f803777cfceeb89366cfdcca83595c"
+      "sha256": "45fff3de7a3473431ff56bd4b720caac2bf195d684b50be60852e85e4d392551"
     },
     {
       "path": "mocap/mamma_publish.py",
@@ -2271,8 +2281,8 @@
     },
     {
       "path": "mocap/model_guide.py",
-      "bytes": 15252,
-      "sha256": "49a49438a7e00696d3b32d7bb5eb5b92afd1f081985d9d801af24776a4ba30fa"
+      "bytes": 15262,
+      "sha256": "43f2ffc256e29c82538639d78e5a5999675671df74957221a7b74acd969826a5"
     },
     {
       "path": "mocap/model_manager.py",
@@ -2296,8 +2306,8 @@
     },
     {
       "path": "mocap/multi_preview.py",
-      "bytes": 9657,
-      "sha256": "9c21f47e7cd5b8aa2a7fe481f5e24eac260c90e25473d3a8b13a092b9c96c4eb"
+      "bytes": 9943,
+      "sha256": "a2da5f5373147c70172144c9cfe0f5e426c3e55ae173471dbfbe5c13749f5c10"
     },
     {
       "path": "mocap/multilevel_contacts.py",
@@ -2311,8 +2321,8 @@
     },
     {
       "path": "mocap/offline_jobs.py",
-      "bytes": 10717,
-      "sha256": "1f3a2608f9781038604d6f1154fcc993f200b2d039697b64f4cdc11086388371"
+      "bytes": 10915,
+      "sha256": "7b40e181fe5d15ca67799280d4c15eba8b5866f38b63ab3f660cdb96355c21f7"
     },
     {
       "path": "mocap/palm_contact.py",
@@ -2521,13 +2531,18 @@
     },
     {
       "path": "mocap/preview_export.py",
-      "bytes": 9408,
-      "sha256": "f248b802eda05c11326e7712722a2fdd3e4100389ceef20ac9dee45ddd139b5d"
+      "bytes": 10229,
+      "sha256": "5cd9a387cfe2bc8be69516b0549887064381791b2fc3de9277ecff4c8d5618f4"
     },
     {
       "path": "mocap/preview_export_ui.py",
-      "bytes": 16010,
-      "sha256": "310f361024731c57535c42c877c8a8cf74067531cde2ecc75a82bc6a43a3998c"
+      "bytes": 17801,
+      "sha256": "00fa27fb36e9062ef55f9714a0453875ebaa13c5d66ecc9809b063614be28b3b"
+    },
+    {
+      "path": "mocap/preview_material.py",
+      "bytes": 1135,
+      "sha256": "42da2585e7d946f31b0cb24e189bb170483411f26bba0c7b7f0050bb95d0c0b7"
     },
     {
       "path": "mocap/preview_preparation.py",
@@ -2617,7 +2632,7 @@
     {
       "path": "mocap/prompthmr_pipeline.py",
       "bytes": 17631,
-      "sha256": "39cb1b08b668831513aba44c1ef174c39ccc3578c0ff377ee91cc3acab288a19"
+      "sha256": "532565b74f7f675f317492fcd329b5330de87b4a29156815c1c1ecb701ee6429"
     },
     {
       "path": "mocap/prompthmr_publish.py",
@@ -2826,8 +2841,8 @@
     },
     {
       "path": "mocap/sam31_discovery.py",
-      "bytes": 13155,
-      "sha256": "7eb2854b077b412439f836cb6d658b3dca8bb8e7dd5989b12840ef159790fbf2"
+      "bytes": 13611,
+      "sha256": "9859cec7e2edfd3d8e6cea2f5eefbdb987369b32938441c42e40609e4f7f8e1f"
     },
     {
       "path": "mocap/sam31_engine.py",
@@ -2843,6 +2858,11 @@
       "path": "mocap/sam31_runtime.py",
       "bytes": 1151,
       "sha256": "312aef10c1b4c226f1e143c804c5ed242899cabb3e7705bafc639c95dbc06463"
+    },
+    {
+      "path": "mocap/sam31_video.py",
+      "bytes": 4424,
+      "sha256": "0406a212808e35415da42f2fbd911e5dad37a2120bbe146ca18324042d22cf45"
     },
     {
       "path": "mocap/scene_camera.py",
@@ -3071,8 +3091,8 @@
     },
     {
       "path": "mocap/video.py",
-      "bytes": 13409,
-      "sha256": "b60b44dfd582180057ab1b097adb06289583e9101adfd71cd7b45d15f63fecc2"
+      "bytes": 13534,
+      "sha256": "8f6dde473e4b6d8f3d625854ad39f2ce0230002c9199fe4900d2b97c1ca85d1f"
     },
     {
       "path": "mocap/video_preview.py",
@@ -3086,8 +3106,8 @@
     },
     {
       "path": "mocap/viewport.py",
-      "bytes": 73043,
-      "sha256": "a9b34c1d546f41625dfce1df6e1f2aac5bcb0f2c1fc8dee797e2382e6bf2cf82"
+      "bytes": 73118,
+      "sha256": "3ebf4be24cf6c5c5eaf81499307a624f3917751362350cc21ede4aacaf6dae77"
     },
     {
       "path": "mocap/worker.py",
@@ -3106,8 +3126,8 @@
     },
     {
       "path": "mocap/workspace_ui.py",
-      "bytes": 56927,
-      "sha256": "2a70266dfee6199a3434132f6e9203ffc06e6a1ea1fb950acdcb780994927d5b"
+      "bytes": 57386,
+      "sha256": "6912c6eae040d92c368e473be3a03c3fec0d7d97c1d01fd7bbbdeb5d49bd5e4b"
     },
     {
       "path": "native_compat/LICENSE",
@@ -14278,6 +14298,11 @@
       "path": "tools/test_retarget_foot_lock.py",
       "bytes": 3142,
       "sha256": "53260e31725f01f91ab64fe6cdeab8b8ae941ef97baca9edfe0b894520d12c55"
+    },
+    {
+      "path": "tools/test_sam31_video.py",
+      "bytes": 1807,
+      "sha256": "c7dcea3e5cfc43f26fb0079a0b082ef0b6039c554783f6b430c325e3c5fdc5d9"
     },
     {
       "path": "tools/test_unreal_checkpoint.py",

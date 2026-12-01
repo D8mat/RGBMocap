@@ -89,6 +89,7 @@ class MotionView(ViewportBase):
         self.view_name = "Perspective"
         self.orthographic = False
         self.show_grid = True
+        self.textured_characters = True
         self.checker_floor = True
         self.checker_floor_opacity = .2
         self.checker_floor_tile_size = self.GRID_SPACING
@@ -718,7 +719,7 @@ class MotionView(ViewportBase):
                 if key not in self.character_renderers:self.character_renderers[key]=CharacterRenderer()
                 renderer=self.character_renderers[key]
                 renderer.load(data['asset'],data['palette']);renderer.deform(matrix,(key,frame))
-                renderer.draw(*self._paint_camera,self.width(),self.height(),transform=transform,clear_depth=clear,material_overrides=character.get('preview_materials'),mvp=self.camera_mvp())
+                renderer.draw(*self._paint_camera,self.width(),self.height(),transform=transform,clear_depth=clear,material_overrides=character.get('preview_materials'),mvp=self.camera_mvp(),textured=self.textured_characters)
                 if self.show_names:
                     from .name_overlay import character_points
                     points=character_points(data['asset'].get('name_samples'),matrix,

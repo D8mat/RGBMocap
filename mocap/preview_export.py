@@ -26,11 +26,17 @@ def output_layout(video, viewport, viewport_only=False):
     if viewport_only:
         if min(viewport.width(),viewport.height())<=0:raise ValueError('The 3D viewport must be ready.')
         return 0, (viewport.width()+1)//2*2, (viewport.height()+1)//2*2
+    videos = list(video) if isinstance(video, (list, tuple)) else [video]
+    if not videos or any(min(v.width(), v.height()) <= 0 for v in videos):
+        raise ValueError('Every camera must have a decoded frame.')
+    video = videos[0]
     if min(video.width(), video.height(), viewport.width(), viewport.height()) <= 0:
         raise ValueError('The video and 3D viewport must both be ready.')
     height = viewport.height()
     left = height * video.width() / video.height()
     right = viewport.width()
+    if len(videos) > 1:
+        left = right / 2
     scale = min(1., 3840 / (left + right), 2160 / height)
     even = lambda x: max(2, int(x * scale) // 2 * 2)
     return even(left), even(right), even(height)
@@ -43,14 +49,17 @@ def compose_frame(video, viewport, layout):
     painter = QPainter(frame)
     try:
         painter.setRenderHint(QPainter.SmoothPixmapTransform)
-        for image, x, width in ((video, 0, left), (viewport, left, right)):
+        videos = list(video) if isinstance(video, (list, tuple)) else [video]
+        cells = [(v, 0, left, i * height / len(videos), height / len(videos)) for i, v in enumerate(videos)]
+        cells.append((viewport, left, right, 0, height))
+        for image, x, width, top, cell_height in cells:
             if width==0:continue
             if left==0:
                 painter.drawImage(0,0,image)
                 continue
-            scale = min(width / image.width(), height / image.height())
+            scale = min(width / image.width(), cell_height / image.height())
             w, h = image.width() * scale, image.height() * scale
-            painter.drawImage(QRectF(x + (width - w) / 2, (height - h) / 2, w, h), image)
+            painter.drawImage(QRectF(x + (width - w) / 2, top + (cell_height - h) / 2, w, h), image)
     finally:
         painter.end()
     # RGB scanlines may contain padding. Never send padding to rawvideo.
@@ -86,7 +95,7 @@ class PreviewEncoder(QThread):
         with self.condition:
             if self.pending is not None or self.ending or self.stop_requested.is_set():
                 raise RuntimeError('Preview export is no longer accepting frames.')
-            self.pending = index, QImage(video), QImage(viewport)
+            self.pending = index, ([QImage(v) for v in video] if isinstance(video, (list, tuple)) else QImage(video)), QImage(viewport)
             self.condition.notify()
 
     def finish_frames(self):
