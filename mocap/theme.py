@@ -98,10 +98,14 @@ QMenuBar::item:selected,QMenu::item:selected { color:#ffffff; }
 QComboBox QAbstractItemView,QTextEdit,QTableWidget { selection-color:#ffffff; }
 """
 
-DEFAULT_THEME = 'dark'
+# Palette adapted from Shadow 5.0.2 by --Shadow-- (Blender Extensions).
+# https://extensions.blender.org/themes/shadow/
+SHADOW_COLORS = {'#d5d5d5': '#d7d7d7', '#252525': '#101010', '#ededed': '#f0f0f0', '#a0a0a0': '#969696', '#b8b8b8': '#bfbfbf', '#303030': '#1f1f1f', '#191919': '#000000', '#292929': '#0a0a0a', '#454545': '#404040', '#477bb7': '#2f75bd', '#37689d': '#285f99', '#202020': '#141414', '#c5c5c5': '#e6e6e6', '#242424': '#141414', '#555555': '#4d4d4d', '#333333': '#282828', '#747474': '#757575', '#353535': '#242424', '#548dce': '#3b8fe6', '#949494': '#717171', '#658fbd': '#2f75bd', '#181818': '#0a0a0a', '#222222': '#0a0a0a', '#171717': '#000000', '#383838': '#1f1f1f', '#74a6e0': '#2f75bd'}
+
+DEFAULT_THEME = 'shadow'
 DEFAULT_SCALE = 100
 UI_SCALES = (75, 90, 100, 110, 125, 150, 175, 200)
-THEMES = (('Dark', 'dark'), ('Light', 'light'))
+THEMES = (('Shadow', 'shadow'), ('Dark', 'dark'), ('Light', 'light'))
 
 
 def load_appearance():
@@ -114,7 +118,7 @@ def load_appearance():
     theme = settings.get('ui_theme')
     scale = settings.get('ui_scale')
     return (
-        theme if theme in ('dark', 'light') else DEFAULT_THEME,
+        theme if theme in ('shadow', 'dark', 'light') else DEFAULT_THEME,
         scale if type(scale) is int and scale in UI_SCALES else DEFAULT_SCALE,
     )
 
@@ -135,13 +139,15 @@ def is_light_theme():
 
 
 def theme_color(color, light=None):
+    if current_appearance()[0] == 'shadow':
+        return SHADOW_COLORS.get(color.lower(), color)
     return (light or LIGHT_COLORS.get(color.lower(), color)) if is_light_theme() else color
 
 
 def themed_colors(text):
-    if not is_light_theme():
-        return text
-    return re.sub(r'#[0-9a-fA-F]{6}\b', lambda match: LIGHT_COLORS.get(match[0].lower(), match[0]), text)
+    theme = current_appearance()[0]
+    colors = LIGHT_COLORS if theme == 'light' else SHADOW_COLORS if theme == 'shadow' else {}
+    return re.sub(r'#[0-9a-fA-F]{6}\b', lambda match: colors.get(match[0].lower(), match[0]), text)
 
 
 def appearance_style(style):
