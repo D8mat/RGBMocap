@@ -1,7 +1,7 @@
 """Extend deterministic FlowHMR position buffers without changing learned weights."""
-def extend_context(pipeline, frames):
-    if not 1 <= frames <= 9000:
-        raise ValueError('FlowHMR supports up to 5 minutes at 30 fps.')
+def extend_context(pipeline, frames, fps=30.):
+    if not 1 <= frames or not 1 <= fps <= 120 or frames/fps > 300 + 1e-6:
+        raise ValueError('FlowHMR supports up to 5 minutes at the selected FPS.')
     from flowhmr.network.mmdit.positional_encoding import RotaryEmbedding
     for module in pipeline.modules():
         if type(module) is not RotaryEmbedding:

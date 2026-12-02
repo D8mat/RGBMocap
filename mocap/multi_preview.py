@@ -169,16 +169,15 @@ class MammaVideoPair(QWidget):
             key = (entries, index, str(project), stamp, w.info['fps'])
             if key == self.key:return
             self.key = key
-            entry = inputs[index]; path = Path(entry['path']); first = 0
+            entry=inputs[index]
+            path=Path(entry['path'])
+            first=(w.info.get('clock_start',0.)-entry['metadata'].get('seek_offset',0.))*w.info['fps']
             if state_path:
-                state = json.loads(state_path.read_text(encoding='utf-8'))
+                state=json.loads(state_path.read_text(encoding='utf-8'))
                 if state.get('pipeline',{}).get('model')=='mamma':
-                    saved = next((v for v in state.get('mamma_preview_videos',[]) if v['id']==entry['id']), None)
-                    if saved:
-                        path = (project/saved['path']).resolve(); first = saved['first']
-                        root = getattr(w,'workspace_root',None)
-                        if root is None or not path.is_relative_to(Path(root).resolve()):
-                            raise ValueError('Invalid saved MAMMA preview camera path.')
+                    from .mamma_ui import saved_camera_preview
+                    path,first=saved_camera_preview(getattr(w,'workspace_root',None),Path(project),state,entry)
+                    if path is None:raise ValueError('Camera preview video is missing.')
             self.note.hide()
             self.second.open(path, timeline_fps=w.info['fps'], timeline_start=first)
             self.second.seek(self.primary.index)

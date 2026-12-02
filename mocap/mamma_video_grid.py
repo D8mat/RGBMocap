@@ -126,15 +126,15 @@ class MammaVideoGrid(MammaVideoPair):
                 stamp=state_path.stat().st_mtime_ns if state_path else None
                 key=(entries,choice.currentIndex(),str(project),stamp,self.owner.info['fps'])
                 if key==self.extra_keys[n]:continue
-                entry=inputs[choice.currentIndex()];path=Path(entry['path']);first=0
+                entry=inputs[choice.currentIndex()]
+                path=Path(entry['path'])
+                first=(self.owner.info.get('clock_start',0.)-entry['metadata'].get('seek_offset',0.))*self.owner.info['fps']
                 if state_path:
-                    state=json.loads(state_path.read_text(encoding='utf8'))
+                    state=json.loads(state_path.read_text(encoding='utf-8'))
                     if state.get('pipeline',{}).get('model')=='mamma':
-                        saved=next((v for v in state.get('mamma_preview_videos',[]) if v['id']==entry['id']),None)
-                        if saved:
-                            path=(Path(project)/saved['path']).resolve();first=saved['first']
-                            root=getattr(self.owner,'workspace_root',None)
-                            if root is None or not path.is_relative_to(Path(root).resolve()):raise ValueError('Invalid saved MAMMA preview camera path')
+                        from .mamma_ui import saved_camera_preview
+                        path,first=saved_camera_preview(getattr(self.owner,'workspace_root',None),Path(project),state,entry)
+                        if path is None:raise ValueError('Camera preview video is missing.')
                 self.extra_keys[n]=key
                 video.open(path,timeline_fps=self.owner.info['fps'],timeline_start=first)
                 video.seek(self.primary.index)

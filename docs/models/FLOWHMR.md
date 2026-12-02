@@ -171,9 +171,11 @@ used another 2.13 GiB of allocated VRAM. These are one-PC observations.
 5. Use **File > Export...** (FBX, BVH or Blender) for the displayed applied motion, or
    [retarget an imported character](../USER_GUIDE.md#character-retargeting).
 
-The working clip is 30 fps; the source video is preserved. The app supports up
-to **9,000 frames per take** (about 300 seconds (5 minutes) at 30 fps), but available memory
-may require a shorter take. Results are kept under the project's `flowhmr/`
+The working clip defaults to 30 fps. [Original FPS](../USER_GUIDE.md#motion-fps)
+uses constant source rates up to 120 fps. **Every Frame** estimates the camera
+at every working frame. **Auto** may estimate fewer frames and interpolate.
+The app supports up to **five minutes per take** (9,000 frames at 30 fps or 36,000 at 120 fps). Available memory may require a shorter take.
+Results are kept under the project's `flowhmr/`
 folder. **Save Project As** copies saved work; switching models keeps their
 results separate.
 

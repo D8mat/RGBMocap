@@ -121,16 +121,10 @@ class PreviewExport(QObject):
         return len(list(w.character_draws())) == expected
 
     def audio_source(self):
-        w = self.window
-        inputs = getattr(w, 'mamma_inputs', [])
-        if w.model_choice.currentData() == 'mamma' and inputs:
-            path = Path(inputs[w.mamma_active_camera]['path'])
-        else:
-            path = Path(w.video_path)
-        if path.is_file():
-            return path, w.source_offset + self.first / self.fps
-        video = w.video_view
-        return Path(self.decoder.path), (self.first + getattr(video, 'timeline_start', 0)) / self.fps
+        from .preview_audio import source_for_preview
+        from .video import frame_time
+        path, start = source_for_preview(self.window)
+        return path, start + frame_time(self.window.info,self.first)
 
     def start(self):
         w = self.window
@@ -222,7 +216,8 @@ class PreviewExport(QObject):
             frames = [v.frame for v in self.camera_views]
             if self.writer is None:
                 self.writer = PreviewEncoder(self.destination, output_layout(frames, image, self.viewport_only), self.fps,
-                    total, self.audio, self.audio_start, self)
+                    total, self.audio, self.audio_start, self,
+                    rate=w._original_rate if w.project is not None else None)
                 self.writer.frame_written.connect(self.written)
                 self.writer.finished.connect(self.finish)
                 self.writer.start()
