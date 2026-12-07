@@ -8,7 +8,7 @@ import numpy as np
 from PySide6.QtCore import Qt, QPointF, QRectF, Signal
 from PySide6.QtGui import QColor, QIcon, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import QWidget
-from .video_preview import PreviewDecoder
+from .shared_video_preview import SharedPreviewDecoder as PreviewDecoder
 from .video import frame_at_time
 from .viewport import MotionView
 from .theme import theme_color
@@ -282,7 +282,7 @@ class VideoView(QWidget):
         painter.fillRect(self.rect(), QColor(theme_color("#202020", "#f1f3f6") if self.frame is None else "#202020"))
         if self.frame is None:
             painter.setPen(QColor(theme_color("#afbdd2")))
-            painter.drawText(self.rect(), Qt.AlignCenter, "Open a video to begin\nMP4 · MOV · AVI")
+            painter.drawText(self.rect(), Qt.AlignCenter, "Open a video to begin\nMP4 Â· MOV Â· AVI")
             return
         if self.hide_video:
             painter.setPen(QColor(theme_color("#afbdd2")))

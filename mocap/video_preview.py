@@ -79,6 +79,16 @@ class PreviewDecoder(QThread):
             return self.stopping or generation != self.generation or (wanted is not None and not
                 (wanted < 3 or self.target - 2 <= wanted < self.target + max(1, self.capacity - 5)))
 
+    def _next_wanted(self):
+        end = min(self.length, self.target + max(1, self.capacity - 5))
+        return next((i for i in range(self.target, end) if i not in self.cache), None)
+
+    def _notify_frame(self, index):
+        return index == self.target
+
+    def _eviction_key(self):
+        return next(key for key in self.cache if key >= 3)
+
     def run(self):
         capture = None
         generation, cursor = -1, 0
@@ -94,8 +104,7 @@ class PreviewDecoder(QThread):
                     if opening:
                         path, generation = self.path, self.generation
                     else:
-                        end = min(self.length, self.target + max(1, self.capacity - 5))
-                        wanted = next((i for i in range(self.target, end) if i not in self.cache), None)
+                        wanted = self._next_wanted()
                         if wanted is None:
                             self.condition.wait()
                             continue
@@ -159,9 +168,9 @@ class PreviewDecoder(QThread):
                         self.decoded_count += 1
                         self.cache[wanted] = image
                         while len(self.cache) > self.capacity:
-                            removable = next(key for key in self.cache if key >= 3)
+                            removable = self._eviction_key()
                             del self.cache[removable]
-                        notify = wanted == self.target
+                        notify = self._notify_frame(wanted)
                     if notify:
                         self.available.emit(generation, wanted)
                 except Exception as error:

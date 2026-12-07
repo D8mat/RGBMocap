@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "date": "2026-12-03",
+  "date": "2026-12-07",
   "purpose": "Public source distribution; excludes model weights and runtime binaries",
   "version": "git-source",
   "files": [
@@ -291,8 +291,8 @@
     },
     {
       "path": "docs/PERFORMANCE.md",
-      "bytes": 30281,
-      "sha256": "6ae2d67b7ecd7a52629b26b5c526db60715a4748c4e460a5d6a538b55f6dd9fd"
+      "bytes": 31759,
+      "sha256": "39d84bb7ea71c4fc9ef2cd07714415b5584fc863249edd84a21930bc90f5899f"
     },
     {
       "path": "docs/UNITY_STREAMING.md",
@@ -2950,6 +2950,11 @@
       "sha256": "e41e6309b1118dc8e16f9ab60a30caaff0bda3afd699f0cdf74f46788119c0de"
     },
     {
+      "path": "mocap/shared_video_preview.py",
+      "bytes": 6018,
+      "sha256": "f94f7181a999b868636de2bd57efac47c8868c4d789bff5e9838c758c9956ea1"
+    },
+    {
       "path": "mocap/sidebar_scroll.py",
       "bytes": 2045,
       "sha256": "3a91164d0790a2f1d6172d8654bb31a4e3d3b7152324d0b3107ba1a4e86227bb"
@@ -3161,13 +3166,13 @@
     },
     {
       "path": "mocap/video_preview.py",
-      "bytes": 8294,
-      "sha256": "e131622eddddcdd78c6ae0f953b102e74494adda0c15f19b195862f164a3525f"
+      "bytes": 8486,
+      "sha256": "1b08b86767c27700bcff39689bbe1a8c7918b2b8d3d4cf04ce457a1f8f6c15f9"
     },
     {
       "path": "mocap/viewer.py",
-      "bytes": 14562,
-      "sha256": "3c39ef425a979b339f3db1f79ebc018a8d6f5800c05c5a8e46b1290d9aee4d7e"
+      "bytes": 14597,
+      "sha256": "cdd01953cae5d8ff3ea92e48d942e7cacd185b513e64d3447025d0aaa49ddb99"
     },
     {
       "path": "mocap/viewport.py",
@@ -3423,6 +3428,11 @@
       "path": "tests/test_retarget_pmx.py",
       "bytes": 2182,
       "sha256": "48fe8025fbc9b8f235cd3201f433905d8079e19dfbc6cdb164b43a60c198090c"
+    },
+    {
+      "path": "tests/test_shared_video_preview.py",
+      "bytes": 4417,
+      "sha256": "340ec376c82d0e9e0eeb84f69a9b57ba1327dea6aa61adc00f313117669892b3"
     },
     {
       "path": "tests/test_stream_reference.py",

@@ -467,3 +467,28 @@ fallback, eviction and oversized entries. An isolated two-camera, 300-frame,
 before / 0.080 ms cached on the installed RTX 5060 Ti. This measures only visibility
 preparation, not end-to-end reconstruction; no full-take speedup is claimed.
 Run `tools/test_mamma_fit_cache.py --engine <installed-engine>` with MAMMA Python.
+
+
+## Shared preview decoding (2026-12-07)
+
+VideoView consumers of the same resolved file, size/mtime fingerprint and exact
+preview settings now lease one decoder and bounded image cache. Quality, cache
+budget and decode thread count are part of the key; different cameras or settings
+remain independent. Timeline offsets are mapped to native frame indices before
+requesting shared frames. Each view retains its own generation, requested frame,
+overlays and privacy settings. Shared QImages are display inputs, not modified
+in place by a view.
+
+Requested frames take priority over read-ahead. Up to four independently seeking
+consumers share a worker (further consumers use another bounded worker). Closing
+or switching one view releases only its lease; the final release stops and joins
+the worker and removes its cache. Failed workers are not reused for new opens.
+The original decoder remains available for direct callers.
+
+Validation: six actual-video tests cover three views using one VideoCapture and
+identical cached QImages, independent timeline offsets/seeks, quality isolation,
+file replacement, stale-generation protection, cache bounds and late joins.
+The full staged suite ran 190 tests: 189 passed and one intentional legacy
+PEAR-removal skip. No whole-project FPS/CPU percentage improvement is claimed;
+distinct camera files still need independent decoding. Reconstruction, export
+resolution, timeline sampling and existing preview-quality settings are unchanged.
