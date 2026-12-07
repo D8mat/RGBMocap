@@ -107,6 +107,8 @@ class CameraCanvas(VideoView):
         self.frame=source.frame;self.source_size=source.source_size;self.index=source.index;self.update();source.update()
     def paintEvent(self,event):
         super().paintEvent(event)
+        if self.hide_video:
+            return
         painter=QPainter(self);painter.setRenderHint(QPainter.Antialiasing)
         panel=getattr(self.tools.w,'mamma_video_pair',None)
         if panel is not None and hasattr(panel,'overlay_wanted') and panel.overlay_wanted():
@@ -135,7 +137,7 @@ class CameraTools:
         w=self.w
         if not self.video_planes.isChecked() or not self.data or w.busy or not w.info:return []
         source=w.video_view
-        if source.external_mode or source.frame is None:return []
+        if source.external_mode or source.frame is None or source.hide_video:return []
         panel=getattr(w,'mamma_video_pair',None)
         videos=panel.all_videos if self.data['model']=='mamma' and hasattr(panel,'all_videos') else [source]
         cameras={c['name']:c for c in self.data['cameras']}
@@ -147,7 +149,8 @@ class CameraTools:
             if ident in seen or ident not in cameras:continue
             camera=cameras[ident]
             matrix=at(camera,w.motion_view.scene_time,self.scale.value())
-            if matrix is not None:result.append((camera,matrix,video.frame));seen.add(ident)
+            image=video.preview_image()
+            if matrix is not None and image is not None:result.append((camera,matrix,image));seen.add(ident)
         return result
 
     def add_adjustment(self, model, layout):
@@ -185,6 +188,7 @@ class CameraTools:
                 and w.motion_view.path is not None and w.motion_view.path.parent==w.project)
 
     def start_edit(self):
+        self.w.end_object_edit(False)
         if not self.can_edit() or self.edit_project is not None:
             return
         w=self.w

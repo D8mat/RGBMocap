@@ -127,6 +127,10 @@ class PearMultiWorkspace:
         except (ValueError,OSError):signature=None
         if self.pear_calibration and self.pear_calibration[0]!=signature:self.pear_calibration=None
         if self.pear_align_phase and signature!=self.pear_align_signature:self.pear_cancel_alignment('Inputs changed; camera alignment cancelled.')
+    def refresh_pear_thumbnail_privacy(self):
+        for button in getattr(self,"pear_thumbnail_buttons",[]):
+            button.setIcon(self.video_view.thumbnail_icon(getattr(button,"_source_thumbnail",None)))
+
     def pear_make_thumbnails(self,entries):
         if self.pear_thumbnails is None:return
         while self.pear_thumbnail_grid.count():
@@ -137,7 +141,8 @@ class PearMultiWorkspace:
             button=CameraThumbnail();button.setCheckable(True);button.setAutoExclusive(True);button.setText(str(i+1))
             button.setFixedHeight(88);button.setSizePolicy(QSizePolicy.Expanding,QSizePolicy.Fixed);button.setMinimumWidth(0)
             button.setToolButtonStyle(Qt.ToolButtonTextUnderIcon);button.setToolTip(title)
-            if image is not None:button.setIcon(QIcon(QPixmap.fromImage(image)));button.setIconSize(QSize(100,48))
+            button._source_thumbnail=image
+            button.setIcon(self.video_view.thumbnail_icon(image));button.setIconSize(QSize(100,48))
             button.setStyleSheet('QToolButton{background:#303030;border:1px solid #555;color:#ddd}QToolButton:checked{border:2px solid #8ac1ff;background:#385571}')
             button.clicked.connect(lambda checked=False,i=i:self.pear_select_preview(i))
             self.pear_thumbnail_grid.addWidget(button,i//4,i%4);self.pear_thumbnail_buttons.append(button)
@@ -276,7 +281,8 @@ class PearMultiWorkspace:
         if 'thumbnails' in arrays and time.monotonic()-self.pear_thumb_at>.25:
             self.pear_thumb_at=time.monotonic()
             for b,im in zip(self.pear_thumbnail_buttons,arrays['thumbnails']):
-                h,w,_=im.shape;b.setIcon(QIcon(QPixmap.fromImage(QImage(im.data,w,h,im.strides[0],QImage.Format_RGB888).copy())))
+                h,w,_=im.shape;b._source_thumbnail=QImage(im.data,w,h,im.strides[0],QImage.Format_RGB888).copy()
+                b.setIcon(self.video_view.thumbnail_icon(b._source_thumbnail))
         return False
     def pear_shutdown_multi(self):
         self.pear_close_capture()
