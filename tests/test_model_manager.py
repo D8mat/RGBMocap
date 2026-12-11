@@ -44,7 +44,7 @@ class InstalledModelTests(unittest.TestCase):
         self.assertIn('vidihand2', users['mano_right'])
         self.assertEqual(catalog['vidihand2'], {
             'vidihand2_vdm', 'vidihand2_projector', 'mano_right', 'flow_vggt'})
-        self.assertEqual(set(users['pear_geocalib']), {'mamma', 'prompthmr', 'pear'})
+        self.assertEqual(set(users['pear_geocalib']), {'pear', 'mamma', 'prompthmr'})
         self.assertTrue({'pear', 'pear_geometry', 'pear_yolo'}.issubset(users))
         self.assertEqual(set(users['sam31_people']), {'flowhmr', 'exmr', 'gvhmr'})
         self.assertEqual(users['mose3'], ('flowhmr',))
@@ -165,7 +165,7 @@ class InstalledModelTests(unittest.TestCase):
         self.assertEqual(self.payload.read_bytes(), b'Replacement')
         self.assertFalse(self.receipt.exists())
 
-    @unittest.skip('Integrated PEAR is intentionally retained in this fork; no legacy removal module.')
+    @unittest.skip('Fork intentionally retains integrated PEAR')
     def test_recovers_interrupted_legacy_pear_removal(self):
         from mocap.legacy_pear_removal import GEOMETRY_ASSETS
 

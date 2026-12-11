@@ -6,6 +6,9 @@ from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QHeaderView
     QLabel, QTreeWidget, QTreeWidgetItem, QVBoxLayout)
 from . import project_workspace as workspace
 from .exmr_options import DEFAULTS as EXMR_DEFAULTS
+from .face_data import face_options
+from .face_ui import FACE_OPTION_BOXES
+from .gemx_options import DEFAULTS as GEMX_DEFAULTS
 from .local_choices import offered
 from .theme import set_appearance_style, ui_px
 from .project_storage import manifest
@@ -43,18 +46,25 @@ DEFAULT_SETTINGS = {
     'mamma_options': ('MAMMA', {
         'vggt_opt': ('mamma_vggt_opt', None),
     }),
+    'gemx_options': ('GEM-X', {
+        'smoothing': ('gemx_smoothing', 'Smoothing'),
+    }),
     'correction': ('Motion Correction', {
         'mode': ('correction_mode', 'Correction Mode'),
         'preset': ('correction_preset', 'Lock Preset'),
         'foot_lock': ('foot_lock', None),
         'hand_lock': ('hand_lock', None),
         'body_contact': ('body_contact', None),
+        'hand_floor_guard': ('hand_floor_guard', None),
+        'knee_pin': ('knee_pin', None),
+        'stay_in_place': ('stay_in_place', None),
+        'finger_smoothing': ('finger_smoothing', None),
     }),
     'processing_options': ('Processing Resources', {
         'resource_mode': ('compute_mode', 'Resource Mode'),
     }),
 }
-PROJECT_DEFAULT_GROUPS = ('flow_options', 'exmr_options', 'prompthmr_options', 'mamma_options', 'correction')
+PROJECT_DEFAULT_GROUPS = ('flow_options', 'exmr_options', 'prompthmr_options', 'mamma_options', 'gemx_options', 'correction')
 DEFAULT_RESOURCE_MODE = 'auto'
 GVHMR_DEFAULTS = dict(htd=True, footmr=True, handflow=True)
 FLOW_DEFAULTS = dict(camera_interval=0, vggt_opt=DEFAULT_ENABLED, fast_sam=True, sam_batch4=True, sam_gpu_crop=True,
@@ -116,6 +126,7 @@ class ModelWorkspace:
         return dict(result=self.active_result,correction=self.selected_correction_options(),
             mamma_options=self.mamma_options(),
             prompthmr_options=self.prompthmr_options(),
+            gemx_options=self.gemx_options(),
             flow_options=self.selected_flow_options(),
             exmr_options={'static_camera':self.exmr_camera.currentData(),'smoothing':'global' if self.exmr_smoothing.isChecked() else 'none'})
 
@@ -131,6 +142,7 @@ class ModelWorkspace:
         self.active_result=self.selected_result()
         self.restore_mamma_options(settings.get('mamma_options',{}))
         self.restore_prompthmr_options(settings.get('prompthmr_options',{}))
+        self.restore_gemx_options(settings.get('gemx_options',{}))
 
     def restore_workflow_options(self, settings):
         flow = {**FLOW_DEFAULTS, **settings.get('flow_options', {})}
@@ -167,7 +179,9 @@ class ModelWorkspace:
                 value = self.default_option_text(control, key, settings[group][key])
                 rows.append((label if label is not None else control.text(), value or 'Unavailable'))
             groups.append((title, rows))
-        groups.append(('Face Tracking', [(self.track_face.text(), 'On' if settings['track_face'] else 'Off')]))
+        face = [(self.track_face.text(), 'On' if settings['track_face'] else 'Off')]
+        face += [(getattr(self, name).text(), 'On' if settings['face_options'][key] else 'Off') for key, name in FACE_OPTION_BOXES]
+        groups.append(('Face Tracking', face))
         return DefaultSettingsDialog(self, groups, reset=reset).exec() == QDialog.DialogCode.Accepted
 
     def save_default_settings(self):
@@ -188,6 +202,7 @@ class ModelWorkspace:
         value = {group: {key: settings[group][key] for key in fields}
                  for group, (_, fields) in DEFAULT_SETTINGS.items()}
         value['track_face'] = self.track_face.isChecked()
+        value['face_options'] = self.selected_face_options()
         if not self.confirm_default_settings(value, reset=False):
             return
         try:
@@ -209,7 +224,8 @@ class ModelWorkspace:
                         exmr_options={**EXMR_DEFAULTS, 'refine_camera_rotation': False},
                         mamma_options={'vggt_opt': DEFAULT_ENABLED},
                         prompthmr_options={'camera': 'static', **prompthmr_options({})},
-                        correction=correction_options(), track_face=False,
+                        gemx_options=GEMX_DEFAULTS,
+                        correction=correction_options(), track_face=False, face_options=face_options(),
                         processing_options={'resource_mode': DEFAULT_RESOURCE_MODE})
         if not self.confirm_default_settings(built_in, reset=True):
             return
@@ -237,7 +253,7 @@ class ModelWorkspace:
                 for key, (name, _) in fields.items():
                     if key in values and self.default_option_text(getattr(self, name), key, values[key]) is not None:
                         groups[group][key] = values[key]
-        return dict(groups,track_face=start.get('track_face') is True)
+        return dict(groups,track_face=start.get('track_face') is True,face_options=face_options(start.get('face_options')))
 
     def with_default_groups(self, settings, model):
         defaults = self.default_groups()
@@ -272,6 +288,7 @@ class ModelWorkspace:
                                                   True, GVHMR_DEFAULTS['handflow'])
                 self.restore_prompthmr_options({'people': self.prompthmr_people.value()})
                 self.mamma_vggt_opt.setChecked(DEFAULT_ENABLED)
+                self.restore_gemx_options(GEMX_DEFAULTS)
                 self.restore_track_face(False)
             return
         from .motion_tools import result_kind
@@ -398,6 +415,10 @@ class ModelWorkspace:
                 if (target/'project.json').is_file():
                     if not self.load_project(target):
                         return False
+                    # The take records what was applied. The workspace can have a different next choice.
+                    settings = entry.get('settings', {})
+                    if model == 'gemx' and isinstance(settings, dict) and 'gemx_options' in settings:
+                        self.restore_gemx_options(settings['gemx_options'])
                 else:
                     self.clear_preview();self.reset_people();self.project=None
                     self.video_view.set_observations({})
@@ -407,6 +428,7 @@ class ModelWorkspace:
                     self.select_model()
                     settings = state.get('models', {}).get(model, {}).get('settings', {})
                     self.restore_workspace_settings(self.with_default_groups(settings, model))
+                    self.restore_face_options(self.saved_face_options())
                     if fps_mode is not None or mode=='original':
                         self.open_workspace_video(state, prefer_source=True)
                     elif opening or (model=='mamma' and state.get('mamma_inputs') and not self.mamma_inputs):

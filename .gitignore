@@ -39,7 +39,10 @@ __pycache__/
 /character_scenes/
 /artifacts/
 /experiments/
-/tests/
+/tests/*
+!/tests/test_object_tracks.py
+!/tests/test_stay_in_place.py
+!/tests/test_launcher_build.py
 /config/local.json
 *.pt
 *.pth
