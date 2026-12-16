@@ -16,8 +16,8 @@
     },
     {
       "path": "AGENTS.md",
-      "bytes": 3836,
-      "sha256": "3a3bfe4b7546bd6504decdc3079235a287a3e966d2c79110806b768cbd43fb20"
+      "bytes": 4056,
+      "sha256": "99780e2bdf71452f6a3dc64f103a98c6d1490af1bb1ec15512d8d3e96c20e398"
     },
     {
       "path": "LICENSE",
@@ -26,8 +26,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 21867,
-      "sha256": "177d5c9a9421b96e52c040adb0aa46043075a06a3c0a61c30cdfae10e2b17c71"
+      "bytes": 23662,
+      "sha256": "a10cce2298661b8c4c0bb2bb8c07ebcac0a37b60b09dfb32c55e298719a4c95b"
     },
     {
       "path": "RGBMoCap.cmd",
@@ -86,8 +86,8 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "bytes": 16486,
-      "sha256": "a560e5e1ee3b3234552d9cbec4d230e407fea6a4492932d05ac1915072a754d8"
+      "bytes": 17041,
+      "sha256": "7d22ce402668a6168659329390e6bf42e355bb4751557e46b46fa0af0725e28d"
     },
     {
       "path": "app.py",
@@ -176,8 +176,8 @@
     },
     {
       "path": "cli_preview_boot.py",
-      "bytes": 3200,
-      "sha256": "b3db602900cd41d6d950fa3a13b99510135d0bc83e7ca003a07914b685a44820"
+      "bytes": 3621,
+      "sha256": "ccab57650a163614cd873f8120253e0080c3b16d33df4cd5bfb652470ff62e36"
     },
     {
       "path": "developer-build/motion-correction/README.md",
@@ -231,8 +231,8 @@
     },
     {
       "path": "docs/AGENT_GUIDE.md",
-      "bytes": 134184,
-      "sha256": "d1dd43ac53cfdbd55c01aa28f226bfd6660c501cd09b060ffc4341b633312ffe"
+      "bytes": 136651,
+      "sha256": "bb6ef706e14cda2c01aa4193bca5b101184b6724119ef6ead9a14c61fb6d0f08"
     },
     {
       "path": "docs/BUILD.md",
@@ -246,8 +246,8 @@
     },
     {
       "path": "docs/CLI.md",
-      "bytes": 16132,
-      "sha256": "b597f52fcd31ada4c1d7a9469cb9fb4a2444c7e8692ddfd1c69858a061cf9cd0"
+      "bytes": 17154,
+      "sha256": "71570df2b76ddbf4f73c163cce3c7c72572a6a114cabad87f967e51b6366d89e"
     },
     {
       "path": "docs/FACE_CAPTURE.md",
@@ -360,9 +360,14 @@
       "sha256": "4fed4ee9b13176b295aaf134ed8f65a05e9d3ec64d37326b66b15086fd6061ae"
     },
     {
+      "path": "docs/UPSTREAM_INTEGRATION_20261216b.md",
+      "bytes": 311,
+      "sha256": "ac424c48a62a27bd7b3f94e50bf8ea1059b4d15ce4ac9fb1222af0fe77d5fc16"
+    },
+    {
       "path": "docs/USER_GUIDE.md",
-      "bytes": 145457,
-      "sha256": "24dd681139ec2527859d1b67310cb5b82700de59dc6381478ff8e754f125a906"
+      "bytes": 145934,
+      "sha256": "bf58a2086c6289a8e0b8871f7bbf422807fb82fbc10dcc8a2fbee8c1dd084352"
     },
     {
       "path": "docs/VALIDATION.md",
@@ -421,8 +426,8 @@
     },
     {
       "path": "docs/models/FLOWHMR.md",
-      "bytes": 21969,
-      "sha256": "a03181c41621100e0ab23c526a7d5c8e4cea79066d7030c5286f422edc982483"
+      "bytes": 25211,
+      "sha256": "eda0f221ff9c5b75866697e3823c2e077e0578a0712b0309d21ec8a10bfd0b1c"
     },
     {
       "path": "docs/models/GEMX.md",
@@ -446,8 +451,8 @@
     },
     {
       "path": "docs/models/README.md",
-      "bytes": 9965,
-      "sha256": "b7eba1a90fc62a669e367acd91dd553cd4ed61c05f0843cc6ce798e7d0152576"
+      "bytes": 10048,
+      "sha256": "88fa9dc48370830b0edd96a1dd4d621fe927bfb32696f1660cd672a31e2cd0c9"
     },
     {
       "path": "docs/models/SAM31.md",
@@ -1476,13 +1481,13 @@
     },
     {
       "path": "mocap/blend_export.py",
-      "bytes": 11975,
-      "sha256": "20d7961c4cd22fbbe1b8796b395b9581ee9a347447dd9fb2f1043a44d6365092"
+      "bytes": 12528,
+      "sha256": "60f6145bc8aa11beb81e6d11bd368e6ea2bb7e0668bacd5c961c0f1188f372e1"
     },
     {
       "path": "mocap/blend_export_scene.py",
-      "bytes": 10283,
-      "sha256": "f91ea7ff1953e1d5348750e84be75b7476a5a9b6e65adcc2edf4a4455ed054d9"
+      "bytes": 10315,
+      "sha256": "f3a89ec5586c72c54e22c3ff26ff0556b292ce4457e0b8402571049ce4e55ba5"
     },
     {
       "path": "mocap/blend_export_ui.py",
@@ -1591,8 +1596,8 @@
     },
     {
       "path": "mocap/camera_ui.py",
-      "bytes": 28022,
-      "sha256": "5bd992e07c83a994f5d7b53d41133ca68c615fa32b9bf0b4db2dfd85da05c912"
+      "bytes": 30238,
+      "sha256": "b562c4344425242ba3fc12088f500b1874520dc823208cefe0fb22abff692453"
     },
     {
       "path": "mocap/camera_video_plane.py",
@@ -1611,8 +1616,8 @@
     },
     {
       "path": "mocap/character_export_dialog.py",
-      "bytes": 6686,
-      "sha256": "b04157891f4835efde7fd4a1ae34ec82db1e61da9817659172a50e4971452c92"
+      "bytes": 6839,
+      "sha256": "fe6d352a10ea67b310a0ea1fce600988df99a3b92f9417c2205e5a3bfa26d7b0"
     },
     {
       "path": "mocap/character_gl.py",
@@ -1636,8 +1641,8 @@
     },
     {
       "path": "mocap/character_ui.py",
-      "bytes": 27128,
-      "sha256": "037979febaf8bc6ff151e76766277a4c256b59f54463f3805542c0f80eccd0c0"
+      "bytes": 29424,
+      "sha256": "85c30a5cc44354aef008ff34cac64a1f7aa859bf23869a89b875198b2e18625e"
     },
     {
       "path": "mocap/checker_floor.py",
@@ -1646,18 +1651,18 @@
     },
     {
       "path": "mocap/cli.py",
-      "bytes": 10636,
-      "sha256": "f43eff5471aaaa5306951d56c2758d6c7c6090d6b03c3a8effcb83ba0c77268d"
+      "bytes": 11007,
+      "sha256": "9bfaae3ef99f278bdb6433d5796dfcc6bd2c4020c22e3fa9df1ed1a1c31b4eaf"
     },
     {
       "path": "mocap/cli_arguments.py",
-      "bytes": 6908,
-      "sha256": "1cf685374b1c2fb5648755da4999e052423c64ca493d7d35ba617493d3235d4e"
+      "bytes": 6983,
+      "sha256": "0a3bb8b64db8e48cc316294649132780f244657b5c175c53c7c713b32749625e"
     },
     {
       "path": "mocap/cli_media.py",
-      "bytes": 19998,
-      "sha256": "b21b58c1fd025150f1e192c94e5cea129636be256d974431265e82cfaa215615"
+      "bytes": 20956,
+      "sha256": "c8809bea8a501c7d4fc0a5ac48eb36fcf015601aac82037feeffa3476f71848e"
     },
     {
       "path": "mocap/cli_runner.py",
@@ -1666,13 +1671,13 @@
     },
     {
       "path": "mocap/cli_tools.py",
-      "bytes": 14908,
-      "sha256": "ecede342d8bbce0374e01a8f26ada409555fab95a0b13e5d6558080f109c0b57"
+      "bytes": 15667,
+      "sha256": "c58f2e984c2e49acc55f077973e43b49f6918ac169859c343af23cd487c7013b"
     },
     {
       "path": "mocap/cli_workflows.py",
-      "bytes": 36140,
-      "sha256": "6249d1ae1693109053e0bd291f0e6cd9a2f1fc68189dfba724631b4d7cb2fc37"
+      "bytes": 38624,
+      "sha256": "e7f8b4366930da59c61d80f90717d5821400d70fb04a8e15026db08c53b25aa4"
     },
     {
       "path": "mocap/compute_policy.py",
@@ -1751,8 +1756,8 @@
     },
     {
       "path": "mocap/export_copy.py",
-      "bytes": 6960,
-      "sha256": "8e38987602a8c431c91e27929a0882921de16a29cd505ca073ee31151428d843"
+      "bytes": 7028,
+      "sha256": "8812505098e67a704c69ea22195f2268d96a1a0b91a77bc84fc564959430f6fe"
     },
     {
       "path": "mocap/export_options.py",
@@ -1761,8 +1766,8 @@
     },
     {
       "path": "mocap/face_capture.py",
-      "bytes": 13517,
-      "sha256": "5f80f6ec35d349b5d5a5f1e60d9a95b59079e99f8ccb6c4b6157f032b3087377"
+      "bytes": 13921,
+      "sha256": "7c0c68adb7f1f8a820df3c6059ca40dfcd517783ad8e68bd7bcfb7a710cee1e0"
     },
     {
       "path": "mocap/face_data.py",
@@ -1841,8 +1846,8 @@
     },
     {
       "path": "mocap/face_runtime.py",
-      "bytes": 3380,
-      "sha256": "1c67df91758ca5622738edb5926eed7fe3d0cab780879338d23fe7b468037528"
+      "bytes": 3712,
+      "sha256": "a97c6fe522a315ebbf72bf6093c6964861bc1dd6fee82e74f9bd951e46d3e5ee"
     },
     {
       "path": "mocap/face_smoothing.py",
@@ -1851,8 +1856,8 @@
     },
     {
       "path": "mocap/face_surface.py",
-      "bytes": 6691,
-      "sha256": "b27dc6a466f52c14aabbaf1032cbcdb2c04c6f29e951225284dfb49dcf42c79a"
+      "bytes": 9687,
+      "sha256": "f9071780de987a4d2cc6eed78829b877781c605ccdda62d3a2cbd3f932a2650e"
     },
     {
       "path": "mocap/face_topology.json",
@@ -1866,8 +1871,8 @@
     },
     {
       "path": "mocap/face_ui.py",
-      "bytes": 9740,
-      "sha256": "d7d693b76c6b718cf6132db61deabea4c9a748f6ecdba457df645adc478fc009"
+      "bytes": 9871,
+      "sha256": "b0dc99c029053fa2dbcf3b5f07a6c98443ca581a1fe8dd064888cefd437f03e5"
     },
     {
       "path": "mocap/face_video_overlay.py",
@@ -1886,8 +1891,8 @@
     },
     {
       "path": "mocap/fbx_export.py",
-      "bytes": 10834,
-      "sha256": "7531e5fb381c642de3ce74199e9ffa5c66838f5d3919259f9ff61c3b5c1b30f0"
+      "bytes": 10902,
+      "sha256": "9a01303b5c4878062061c996730c46d4a9fa5cfc6a19dc4b0c928db0e3660e3b"
     },
     {
       "path": "mocap/fbx_writer.py",
@@ -1981,13 +1986,18 @@
     },
     {
       "path": "mocap/flow_backend.py",
-      "bytes": 35269,
-      "sha256": "abfb7c267e0bf9be2548c34d906efcfef876c0758627db290dc1383e850ec1f6"
+      "bytes": 38419,
+      "sha256": "0e01b1761774796b96431d85bc3f0330bd9584fa9127429a037df31052bc01b9"
     },
     {
       "path": "mocap/flow_camera.py",
       "bytes": 1802,
       "sha256": "63f165e1a72143b4e906c2e6b5ea1e003e0c8772d78c08de949a9ec73e27a44b"
+    },
+    {
+      "path": "mocap/flow_commercial.py",
+      "bytes": 7943,
+      "sha256": "48e6ca3c5e530fe5efea73f59651b288a088a2ea11972bd06bc8fa6acc2f9fa8"
     },
     {
       "path": "mocap/flow_context.py",
@@ -2016,8 +2026,8 @@
     },
     {
       "path": "mocap/flow_hamer.py",
-      "bytes": 11326,
-      "sha256": "5a71833e3b9c643a9b50af83f64dea1d4c958aff5a5304e6f1b4cc89804faffa"
+      "bytes": 11574,
+      "sha256": "90540e913319582cd2148a1e1739de9609492c8aabed64a52877e0a957fa25f0"
     },
     {
       "path": "mocap/flow_hamer_entry.py",
@@ -2050,6 +2060,166 @@
       "sha256": "ca21f4ebf989d4fe90fedd6b159bd1db4d38d03b033049f3bfb7b80a8b93e4f2"
     },
     {
+      "path": "mocap/flow_soma/.gitignore",
+      "bytes": 216,
+      "sha256": "9a5f75235543985d60f77408bc73dc212233451155271631467fb89e1863bc2b"
+    },
+    {
+      "path": "mocap/flow_soma/LICENSE-FlowHMR.txt",
+      "bytes": 11560,
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+    },
+    {
+      "path": "mocap/flow_soma/__init__.py",
+      "bytes": 80,
+      "sha256": "4a1ea431a5d231909f74b7b5469946584349fdacf17852a58ec889da1422fb84"
+    },
+    {
+      "path": "mocap/flow_soma/assets.py",
+      "bytes": 4876,
+      "sha256": "8ba40266658c2c2ec63e665d0653b74eddfe74e8cfd9edacdf867bb71ea3c224"
+    },
+    {
+      "path": "mocap/flow_soma/calibration/common.npz",
+      "bytes": 41860,
+      "sha256": "b32113601312ca97235add6ea4259692146761cbd481c2bd2fbd266889fb27cb"
+    },
+    {
+      "path": "mocap/flow_soma/calibration/prior.npz",
+      "bytes": 133202,
+      "sha256": "a0b4365b99c37bea0c39cc959c39878bac3c8128aa3eeed3301cdcfa05b1333c"
+    },
+    {
+      "path": "mocap/flow_soma/calibration/review14.json",
+      "bytes": 100803,
+      "sha256": "96373fdfcc71e10a819b4f918b2b27f29adf955fe90a9cfde32664e4b26b7346"
+    },
+    {
+      "path": "mocap/flow_soma/calibration/soma.npz",
+      "bytes": 15856,
+      "sha256": "fe29d083a0b934bb2b6414a3870a00aaf09aca838ab6a82c5efa6733136d010c"
+    },
+    {
+      "path": "mocap/flow_soma/calibration/stride11.json",
+      "bytes": 55030,
+      "sha256": "656f38e54a65834afce07332842e3f3f1f3277877600939f2b66cb560682f821"
+    },
+    {
+      "path": "mocap/flow_soma/character.py",
+      "bytes": 2842,
+      "sha256": "a376e1944ef7bc1f98bedb91dc9edf1f1b818592a01ded94c5fb38662284cbd7"
+    },
+    {
+      "path": "mocap/flow_soma/cli.py",
+      "bytes": 3268,
+      "sha256": "2db0fb3dc9620c0b601658e3f6a85295c693196eb931f5615a44754d83ae68d4"
+    },
+    {
+      "path": "mocap/flow_soma/contacts.py",
+      "bytes": 7616,
+      "sha256": "da264fcdb07f26ffea56a25f4c3e5e5a8e25ebffbf4b1a3c97d59eb2666a7531"
+    },
+    {
+      "path": "mocap/flow_soma/export_profiles.py",
+      "bytes": 2302,
+      "sha256": "7c53da6e481dd2b9d420fd068964beeb8273ec095614d5679789c8e72dc6bc7d"
+    },
+    {
+      "path": "mocap/flow_soma/jobs.py",
+      "bytes": 2865,
+      "sha256": "980af8aa6e6d64bed825a37c645216c9958ce350c83e74f3f6e944b32eccfbd8"
+    },
+    {
+      "path": "mocap/flow_soma/limbs.py",
+      "bytes": 7193,
+      "sha256": "542b498b3c3774a93448fa1a10f65223b12497e4b63e3923cf699b3b8cde1650"
+    },
+    {
+      "path": "mocap/flow_soma/morph.py",
+      "bytes": 9296,
+      "sha256": "cff3e7d4bb052d3728aa12f1bd16d33bdfc27910db2b0a3294ff1004a15c1741"
+    },
+    {
+      "path": "mocap/flow_soma/motion.py",
+      "bytes": 4406,
+      "sha256": "672ad125c2065b6828c05855f098b2e5c36a5be8b116c8a637e58af21d260582"
+    },
+    {
+      "path": "mocap/flow_soma/output.py",
+      "bytes": 3547,
+      "sha256": "7e0b5b4724d97ba74e65437b6b961f424f44966e8b38d93610b75d71c102dcb6"
+    },
+    {
+      "path": "mocap/flow_soma/placement.py",
+      "bytes": 4284,
+      "sha256": "fd639055f2e0c97065ea1aedef8b40f3963194ce3e140474050ef877f15552c7"
+    },
+    {
+      "path": "mocap/flow_soma/prior.py",
+      "bytes": 50077,
+      "sha256": "4e3a7515c8834bfa5380b0d4470ac6b5d84d009fc2bb84c38d5be7fbac058e7e"
+    },
+    {
+      "path": "mocap/flow_soma/raw_flow.py",
+      "bytes": 2143,
+      "sha256": "a9a0b6b49f9b8a0a872ba4f5c7f929651d3de3370e3e4ec0d349582f8dc9640c"
+    },
+    {
+      "path": "mocap/flow_soma/representation.py",
+      "bytes": 1067,
+      "sha256": "68cfafdc693f29a6f329dda703f366d61ff61fca86fe2084151503c8438ffe63"
+    },
+    {
+      "path": "mocap/flow_soma/safe.py",
+      "bytes": 5435,
+      "sha256": "38ead73cfbc7ed99e5502dde3efcc13d1352e2db17111a56167b6a93080c2800"
+    },
+    {
+      "path": "mocap/flow_soma/sampling.py",
+      "bytes": 8312,
+      "sha256": "fe63a8c3e3536dea7fefbf8c61bdf33b219f9899f8f7215f4f0bb1df2fdbf70b"
+    },
+    {
+      "path": "mocap/flow_soma/scene.py",
+      "bytes": 3015,
+      "sha256": "71994e39787f7bcda79684928a92f39ae1a50702be4184787051eb8aa362f910"
+    },
+    {
+      "path": "mocap/flow_soma/selection.py",
+      "bytes": 2141,
+      "sha256": "83aa081a6cb31df63a4b089f2d4594f902e1d9ad66391e3e3b1d0950c6dfcadd"
+    },
+    {
+      "path": "mocap/flow_soma/session.py",
+      "bytes": 4146,
+      "sha256": "97c3be0a2190096cd9fea3efe9a7bb6949752b1bbf649e5b0f7dab2de59f9a03"
+    },
+    {
+      "path": "mocap/flow_soma/shared.py",
+      "bytes": 3979,
+      "sha256": "6577c75667e2d077d6993633d0887cea7521e277214a2ca16be4f3f3f364b25b"
+    },
+    {
+      "path": "mocap/flow_soma/skeleton.py",
+      "bytes": 3420,
+      "sha256": "6b227e54121dca45165c69bbda8ccedfe2397f9d5fb1331b92dd245ea06e63d9"
+    },
+    {
+      "path": "mocap/flow_soma/surface.py",
+      "bytes": 9280,
+      "sha256": "520d5c80bebcde4d062714d2e8b4fe71c39bee775225e54385db141f1d8578a8"
+    },
+    {
+      "path": "mocap/flow_soma/ui.py",
+      "bytes": 26123,
+      "sha256": "1351caee6f47ce055926c5b38cbe625e85e897176b161755c5a974fe0cd5b990"
+    },
+    {
+      "path": "mocap/flow_soma/view.py",
+      "bytes": 2503,
+      "sha256": "13923b68bb4867b408a6c29f5cf8fd80970882c9061dba68263c99196e5f9cc4"
+    },
+    {
       "path": "mocap/foot_contacts.py",
       "bytes": 7958,
       "sha256": "a59165fb3d394acbc41fc80a164ff034c7a73285d317c22e739280dc30ac2dcf"
@@ -2066,13 +2236,13 @@
     },
     {
       "path": "mocap/gemx_blend.py",
-      "bytes": 3430,
-      "sha256": "9b184b83ccf13abeebfd57b7ae587deff2d26abc6ab92cec179857fdfcb8b4c6"
+      "bytes": 6301,
+      "sha256": "4d6edba4c4768a567e2538cb5835ad2732c3889d6c1b8ab84d5b7d44b2b588e7"
     },
     {
       "path": "mocap/gemx_blender_scene.py",
-      "bytes": 4907,
-      "sha256": "33eb889229fad50bc72a48fc57cae1ab59d84a74d58050f426ddb1af38c7cb61"
+      "bytes": 6717,
+      "sha256": "742e4828440056e7b76237c1c5c5363ec0dbfa706a35530ff277091c6a386ef6"
     },
     {
       "path": "mocap/gemx_contact_solver.py",
@@ -2101,8 +2271,8 @@
     },
     {
       "path": "mocap/gemx_result.py",
-      "bytes": 6454,
-      "sha256": "48c298d2151eac08cc7cda9371b0aaa95fc6cc8c0d3649cbd8ee6742509e3299"
+      "bytes": 6481,
+      "sha256": "f093e225b0c6002b4ae1fee4d2bef514dd17ad0aa50181ebf80845bac878ef0c"
     },
     {
       "path": "mocap/gemx_retarget.py",
@@ -2116,8 +2286,8 @@
     },
     {
       "path": "mocap/gemx_skeleton_export.py",
-      "bytes": 6388,
-      "sha256": "8805e18b2a17b93e347601dd70ce86f8c6890e3f6557c6ff2d114b28b05d61a8"
+      "bytes": 7555,
+      "sha256": "9ca4854fd76a2a1bde2e8fdb21bd52ef39659fa715e6301b0c817f8464eeb945"
     },
     {
       "path": "mocap/gemx_smoothing.py",
@@ -2136,8 +2306,8 @@
     },
     {
       "path": "mocap/gui.py",
-      "bytes": 145070,
-      "sha256": "64854e9b2010ac1395eca81db65cb5686d8f57fba700a05676555e9b3429f6b0"
+      "bytes": 150542,
+      "sha256": "009f701947fb7186b5ae91cd4180040566852da0b5fd0500fbcf623f004a3932"
     },
     {
       "path": "mocap/gvhmr_attention.py",
@@ -2336,8 +2506,8 @@
     },
     {
       "path": "mocap/model_manager.py",
-      "bytes": 10992,
-      "sha256": "ec8f7530ca6c0489a8f26cfbfbcba5172ca672c36d9a8659d19e6ca656a9eba7"
+      "bytes": 11240,
+      "sha256": "a80704c74d4acd62bb48a674986c0e57b790f0d1093d100ee4ac5b2d3559c24c"
     },
     {
       "path": "mocap/model_session.py",
@@ -2346,8 +2516,8 @@
     },
     {
       "path": "mocap/models.py",
-      "bytes": 38258,
-      "sha256": "0e64b0b5a4fbca014eb1b412acdd1545958e5fa0924206f4c53e56dd5018a37e"
+      "bytes": 39176,
+      "sha256": "e969cf2adfd0de08db9a8a52145028705a136addc21dc796e768d9febe51f669"
     },
     {
       "path": "mocap/motion_fps.py",
@@ -2391,8 +2561,8 @@
     },
     {
       "path": "mocap/object_tracking_ui.py",
-      "bytes": 58236,
-      "sha256": "d0185ddb6aecdc30d7b586d95449a166d08d95d7fc17c6cff6e58d7e4ccf50d9"
+      "bytes": 59682,
+      "sha256": "9e0c350fbdb2957a58be68ff23daf8385020b8b51b8ff73780917189ec64b792"
     },
     {
       "path": "mocap/object_tracking_worker.py",
@@ -2581,8 +2751,8 @@
     },
     {
       "path": "mocap/people_ui.py",
-      "bytes": 52727,
-      "sha256": "078d1ce0132b7cfd7564be44094fb0c4f78e00226433f9aae2dfb9e49c3cea3d"
+      "bytes": 53476,
+      "sha256": "eace6f233db81f30f0e74e881c3a034ab057d8120fc0d27705040b2dae07d61b"
     },
     {
       "path": "mocap/performance_history.py",
@@ -2676,8 +2846,8 @@
     },
     {
       "path": "mocap/project_workspace_ui.py",
-      "bytes": 26577,
-      "sha256": "5824ef8b6a7fe1e38c9fe89416052a6f5dc816ee322ab1b37a9921122dc0d64d"
+      "bytes": 27061,
+      "sha256": "4c9d70c4cfa9e1a1f386cf4d06a43962738c80dfec0f4f54b8c163431a5fece4"
     },
     {
       "path": "mocap/prompthmr_cache.py",
@@ -2806,13 +2976,13 @@
     },
     {
       "path": "mocap/retarget/blender_io.py",
-      "bytes": 17819,
-      "sha256": "8ee1c83bc1ac6063376ba24aade6349d644b9c0bc2a685fe12bf7716661ad8e8"
+      "bytes": 18062,
+      "sha256": "7472fa91ba470de591a284cb809ac8e1d1fb5a37f8877c0e5cd76f9028c6f8b9"
     },
     {
       "path": "mocap/retarget/blender_soma.py",
-      "bytes": 6643,
-      "sha256": "3a3a3421e04042e6d79a53b672e0581d0530f9f5d3d754b94a1a646614bdba0d"
+      "bytes": 10562,
+      "sha256": "95d3738cd8255ae64c9f7629d850acd1b4282bd57c4ce267bb7509ba8b38654b"
     },
     {
       "path": "mocap/retarget/blender_textures.py",
@@ -2838,6 +3008,11 @@
       "path": "mocap/retarget/file_paths.py",
       "bytes": 1426,
       "sha256": "34bbf11ddb08a4e88b02bf3759a0d31899b4616cac17c46751a03461d4871dbb"
+    },
+    {
+      "path": "mocap/retarget/flow_hands.py",
+      "bytes": 1510,
+      "sha256": "96f93f97b3bc9397a50b32e730cd32b86cad3d7f564aecdc0460c71a3461c6b7"
     },
     {
       "path": "mocap/retarget/foot_calibration.py",
@@ -2875,9 +3050,14 @@
       "sha256": "bc254995a4388be2ce99cff4a8afe269ab8c7586148db3933ade5c93e126a1fb"
     },
     {
+      "path": "mocap/retarget/pmx_hinge.py",
+      "bytes": 1323,
+      "sha256": "639c3e2dd196e421c96e39f71a1e4b9f97aedac10c0194b45eec964da243c6f2"
+    },
+    {
       "path": "mocap/retarget/refresh.py",
-      "bytes": 1500,
-      "sha256": "86c3c3149a6f503f782097570e8ebe9cd53dabe54dc6f396336e6fd0e47345fd"
+      "bytes": 1570,
+      "sha256": "1426f976cd923048940e5eb578efd74b2fd58e42e5b7f147068744e89e4a4f9c"
     },
     {
       "path": "mocap/retarget/runtime.py",
@@ -2931,13 +3111,13 @@
     },
     {
       "path": "mocap/retarget/vmd_foot_ik.py",
-      "bytes": 15791,
-      "sha256": "da930dc55b722aeeb017fb32a9031621c855d1bbbfd2e418ccb892b90a5e7333"
+      "bytes": 16152,
+      "sha256": "d5b983bb0b11e613509694c54887487d888ea029a23ee8dd716485cb215db7cb"
     },
     {
       "path": "mocap/retarget/worker.py",
-      "bytes": 13311,
-      "sha256": "9968baf1f4c2a723cb64b66d0ea874dad84933dfbcd9a41c35da1a65968a8677"
+      "bytes": 14061,
+      "sha256": "471601a4871eb52dbe42e76aaff1cf7485382abb324d537113a0ce6e5d7fff21"
     },
     {
       "path": "mocap/rife_video.py",
@@ -3001,8 +3181,8 @@
     },
     {
       "path": "mocap/scene_data.py",
-      "bytes": 19793,
-      "sha256": "7f24149f9613c133b0ef072bb6bbebca6777e6c8e1c7c40fe252f382ee56fbe6"
+      "bytes": 19963,
+      "sha256": "2345909ec7ff7b4a587cac6da5f964fdc0f6acb82f91fa66779742ba734dd30a"
     },
     {
       "path": "mocap/scene_export.py",
@@ -3041,8 +3221,8 @@
     },
     {
       "path": "mocap/source_export_dialog.py",
-      "bytes": 24922,
-      "sha256": "1bc1a29f958c964ea5151096276c9382de83af6325de3ef5e2b33fd4546172cf"
+      "bytes": 25397,
+      "sha256": "d22783a43e9e7c1a277601a9ecc29e62fc221bf009d91ab5a531a3db5ffb4b08"
     },
     {
       "path": "mocap/source_export_worker.py",
@@ -3111,8 +3291,8 @@
     },
     {
       "path": "mocap/theme.py",
-      "bytes": 12718,
-      "sha256": "52f499317ca476ab08dd52fcd0afd91a081b511c77a6944ff6601b635540da0a"
+      "bytes": 12734,
+      "sha256": "4c1a801bcb5d717c5aac9107ecb9389abb910528db7a646d845246340e7c9d69"
     },
     {
       "path": "mocap/timeline.py",
@@ -3251,8 +3431,8 @@
     },
     {
       "path": "mocap/worker.py",
-      "bytes": 30325,
-      "sha256": "b049dad7addc57a8c38840b43c1e8979b7a60263a49bf9084de51734b4fe4c7e"
+      "bytes": 30496,
+      "sha256": "e5f861549fb7d1734fd035c7c561d56e9cc51e30449d9fdd0c84544ab9d9f3b0"
     },
     {
       "path": "mocap/worker_progress.py",
@@ -3266,8 +3446,8 @@
     },
     {
       "path": "mocap/workspace_ui.py",
-      "bytes": 68344,
-      "sha256": "04ec66ed249d3cdc7ae5eec16840fbcbfc4b1cb0c47fec12c06e852fdbca3638"
+      "bytes": 68380,
+      "sha256": "f77d71929dfc7c8a95533a05ed98c76aa3546303dcc8c2b305cff579628af0bc"
     },
     {
       "path": "native_compat/LICENSE",
@@ -3446,8 +3626,8 @@
     },
     {
       "path": "tests/test_default_settings.py",
-      "bytes": 30050,
-      "sha256": "65888f4068e4b01245c72c6929a5639f75640275755d45419fd2711508f148d4"
+      "bytes": 32132,
+      "sha256": "6b364c304636ccdb3f523ea119b7c9b4e571581823a710521d1c87eba71df93e"
     },
     {
       "path": "tests/test_face_options.py",
@@ -3466,8 +3646,68 @@
     },
     {
       "path": "tests/test_flow_intrinsics.py",
-      "bytes": 6409,
-      "sha256": "c9bc0f0359e83b1926aceb81f566f35b0808e1c7b91740fa5507130c85206130"
+      "bytes": 7399,
+      "sha256": "262d06fb42ad201a3ea4e78fadeb13125f1daf7e90d6a4b1baee58e6213a6b30"
+    },
+    {
+      "path": "tests/test_flow_soma.py",
+      "bytes": 3671,
+      "sha256": "c9c8675c126c7fd05a564a14accf305982f258286352bbfc272be5bea2e2cf42"
+    },
+    {
+      "path": "tests/test_flow_soma_camera.py",
+      "bytes": 3928,
+      "sha256": "cf6cd7c662f6163f02732c3d9807572365cfaebd6ef05ab17c5252364d331d10"
+    },
+    {
+      "path": "tests/test_flow_soma_contacts.py",
+      "bytes": 4696,
+      "sha256": "cec73d9a0f63b42e120e1f648606c937bca83eff4718cbdbcaf5fc7ec5c1ae07"
+    },
+    {
+      "path": "tests/test_flow_soma_deployment.py",
+      "bytes": 5037,
+      "sha256": "d373741850a23eda3c5bccffdf85c68f07a1ec22d47963e2f4d4203a9099ce72"
+    },
+    {
+      "path": "tests/test_flow_soma_face_pause.py",
+      "bytes": 2591,
+      "sha256": "ca1b0598755fe35ab9fd461f1df35bd354c5a4fe48cec45d6d3cbcf6e5b0eaaa"
+    },
+    {
+      "path": "tests/test_flow_soma_hand_offsets.py",
+      "bytes": 1516,
+      "sha256": "3730eff91c89700f40acd4f7c8f5bfbe503deb233026002658c50a6b4cbe3f78"
+    },
+    {
+      "path": "tests/test_flow_soma_limbs.py",
+      "bytes": 7043,
+      "sha256": "8c072f784960ffca095bda7bae462f1ed0e77f6aeb34a5f531b5fb18cdf237c2"
+    },
+    {
+      "path": "tests/test_flow_soma_placement.py",
+      "bytes": 4906,
+      "sha256": "6eff91ee3612b6fb588662d8e364feb1d9ef1756e468e9c0041d4c8b08412b9b"
+    },
+    {
+      "path": "tests/test_flow_soma_preflight.py",
+      "bytes": 1325,
+      "sha256": "cd6dd15ed89994ff392ee89559d78a499a8a894f0f0d771621d4bf769d3ad3ac"
+    },
+    {
+      "path": "tests/test_flow_soma_preview.py",
+      "bytes": 3049,
+      "sha256": "0e2393ea65b1540172881cab2a0c54d44f96aec3d7352458bfcf3d1c3d248e40"
+    },
+    {
+      "path": "tests/test_flow_soma_session.py",
+      "bytes": 6607,
+      "sha256": "65ae13ac48bd153db4428d53da13cad33f322b184b6a6e62418d8aaa005d8415"
+    },
+    {
+      "path": "tests/test_flow_soma_workflows.py",
+      "bytes": 4701,
+      "sha256": "674fdc5459bae89e71f76f8a0c18c712fa4b45987564a7cc96ba60630131fdb9"
     },
     {
       "path": "tests/test_gemx_smoothing.py",
@@ -14281,8 +14521,8 @@
     },
     {
       "path": "tools/build_release.py",
-      "bytes": 6719,
-      "sha256": "9572ae86aea8d6f71a9065d69ccdd41c20ba092ccbddfde59432c000a84034d4"
+      "bytes": 8831,
+      "sha256": "3cb62ddbbe34fe762f0fecf0260214b10a007490b6171b90e5882eeb16300136"
     },
     {
       "path": "tools/build_setup.py",
@@ -14315,6 +14555,31 @@
       "sha256": "c91786effda47ae1db97bafff6f98cf04b74d1a0ec514cef828bd7ea61925ad1"
     },
     {
+      "path": "tools/flow_soma_character.py",
+      "bytes": 4757,
+      "sha256": "272da70912e440a4c9fca011fa023f051c6eecfaa5c2d863bb5ab44692e5b42a"
+    },
+    {
+      "path": "tools/flow_soma_correct.py",
+      "bytes": 5924,
+      "sha256": "1ab6f3cad8f0e518a1b51ccb14515068d658b6300c3925ddd59f7df7dda7448b"
+    },
+    {
+      "path": "tools/flow_soma_job.py",
+      "bytes": 5175,
+      "sha256": "09f430bea1bf8b521df9f106a134d55ab3bfa190ae7b25187bb7326a38cd4386"
+    },
+    {
+      "path": "tools/flow_soma_static.py",
+      "bytes": 18573,
+      "sha256": "b304689a43ddf1e7bb06889841d1d61a38eaa7ea0e19f2fe0222acb31a554130"
+    },
+    {
+      "path": "tools/flow_soma_view.py",
+      "bytes": 7981,
+      "sha256": "7e166177920c03485f724c4838440b2e1f563997a704d0a41190ee0fcdc9dca6"
+    },
+    {
       "path": "tools/git_bootstrap.ps1",
       "bytes": 3185,
       "sha256": "7e5c146d7fdceb56aaeeb67182a9e619029f3509c647ae507e9a4a13d3dafac1"
@@ -14333,6 +14598,11 @@
       "path": "tools/git_update.py",
       "bytes": 2754,
       "sha256": "f5f4cebcc4735d35b55653787673032736c7fdf4966c4adbd2cc490b927f468b"
+    },
+    {
+      "path": "tools/install_flow_soma.py",
+      "bytes": 1710,
+      "sha256": "ebe25cd880e6e2764bc810a24e74081acbc1bd8b041572efc21d263b7a9cefdb"
     },
     {
       "path": "tools/optional_support.py",
